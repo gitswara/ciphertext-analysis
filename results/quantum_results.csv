@@ -1,0 +1,10 @@
+model_id,test_accuracy,inference_ms_per_sample,train_time_s,n_train,n_qubits,notes
+Q2_PQK,0.4233333333333333,0.0083804130554199,0.841400146484375,600,4,PQK ZZFeatureMap reps=2 RBF gamma=0.0833 XYZ projections
+Q1_ZZKernel,0.3366666666666666,0.0035564104715983,74.75168800354004,600,4,ZZFeatureMap reps=2 full entanglement Nystrom=50
+Q5_CipherMap,0.3366666666666666,0.0043034553527832,101.08849096298218,600,8,Z26 cipher map 8 qubits raw char input Nystrom=50
+Q5_CipherMap,0.3366666666666666,0.0040499369303385,98.20763540267944,600,8,Z26 cipher map 8 qubits raw char input Nystrom=50
+Q5_CipherMap,0.4566666666666666,0.005505879720052,171.77276182174683,600,8,Z26 cipher map 8 qubits raw char input Nystrom=50
+Q5_CipherMap,0.43333333333333335,0.012367566426595053,432.18525075912476,600,8,Z26 cipher map 8 qubits raw char input Nystrom=100
+Q5_LowData_n50,0.41,0.0,0.0,150,8,low-data n_per_class=50 HGB_acc=0.3867
+Q5_LowData_n100,0.4,0.0,0.0,300,8,low-data n_per_class=100 HGB_acc=0.4600
+Q5_LowData_n200,0.43666666666666665,0.0,0.0,600,8,low-data n_per_class=200 HGB_acc=0.4300

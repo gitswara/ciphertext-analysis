@@ -1,0 +1,59 @@
+# cipher-ml dependencies
+# Tested on Python 3.11
+# Install with: pip install -r requirements.txt
+
+# -----------------------------------------------------------------------
+# Core scientific stack
+# Qiskit requires numpy <2.0 — pin carefully
+# -----------------------------------------------------------------------
+numpy>=1.24.0,<2.0.0
+scipy==1.13.1
+pandas==2.2.2
+
+# -----------------------------------------------------------------------
+# Machine learning — classical
+# -----------------------------------------------------------------------
+scikit-learn==1.5.2
+scikit-optimize==0.10.2        # hyperparameter search in experiments
+torch==2.3.1                   # CPU-only is fine — MLP and QNN training
+skorch==0.15.0                 # sklearn wrapper for PyTorch (C5 MLP)
+
+# -----------------------------------------------------------------------
+# Machine learning — quantum
+# Qiskit 1.x — do not mix with 0.x packages
+# qiskit-aer required for statevector simulation (Q2 PQK local observables)
+# -----------------------------------------------------------------------
+qiskit==1.2.4
+qiskit-aer==0.14.2
+qiskit-machine-learning==0.7.2
+qiskit-algorithms==0.3.1       # optimizers + ComputeUncompute fidelity
+
+# -----------------------------------------------------------------------
+# NLP / dictionary validation
+# -----------------------------------------------------------------------
+wordfreq>=3.1.0
+
+# -----------------------------------------------------------------------
+# Cipher utilities
+# -----------------------------------------------------------------------
+pycipher==0.5.2
+
+# -----------------------------------------------------------------------
+# Config and utilities
+# -----------------------------------------------------------------------
+pyyaml==6.0.2                  # reads config.yaml
+python-dotenv==1.0.1           # optional .env support
+tqdm==4.66.5                   # progress bars in dataset generation + training
+
+# -----------------------------------------------------------------------
+# Results and plotting
+# -----------------------------------------------------------------------
+matplotlib==3.9.2
+seaborn==0.13.2
+tabulate==0.9.0                # pretty-print results tables in terminal
+
+# -----------------------------------------------------------------------
+# Testing
+# -----------------------------------------------------------------------
+pytest==8.3.3
+pytest-cov==5.0.0

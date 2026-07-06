@@ -1,0 +1,147 @@
+/Users/smitakadam/ciphertext_analysis/.venv/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1247: FutureWarning: 'multi_class' was deprecated in version 1.5 and will be removed in 1.7. From then on, it will always use 'multinomial'. Leave it to its default value to avoid this warning.
+  warnings.warn(
+Loading dataset...
+Train: 42,000  Val: 6,000  Test: 12,000
+Classes: ['DIG' 'MONO' 'POLY']
+
+============================================================
+Training C1_LogReg...
+/Users/smitakadam/ciphertext_analysis/.venv/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1247: FutureWarning: 'multi_class' was deprecated in version 1.5 and will be removed in 1.7. From then on, it will always use 'multinomial'. Leave it to its default value to avoid this warning.
+  warnings.warn(
+/Users/smitakadam/ciphertext_analysis/.venv/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1247: FutureWarning: 'multi_class' was deprecated in version 1.5 and will be removed in 1.7. From then on, it will always use 'multinomial'. Leave it to its default value to avoid this warning.
+  warnings.warn(
+/Users/smitakadam/ciphertext_analysis/.venv/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1247: FutureWarning: 'multi_class' was deprecated in version 1.5 and will be removed in 1.7. From then on, it will always use 'multinomial'. Leave it to its default value to avoid this warning.
+  warnings.warn(
+/Users/smitakadam/ciphertext_analysis/.venv/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1247: FutureWarning: 'multi_class' was deprecated in version 1.5 and will be removed in 1.7. From then on, it will always use 'multinomial'. Leave it to its default value to avoid this warning.
+  warnings.warn(
+/Users/smitakadam/ciphertext_analysis/.venv/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1247: FutureWarning: 'multi_class' was deprecated in version 1.5 and will be removed in 1.7. From then on, it will always use 'multinomial'. Leave it to its default value to avoid this warning.
+  warnings.warn(
+  CV accuracy:    0.5614 ± 0.0044
+  Val accuracy:   0.5605
+  Test accuracy:  0.5669
+  Train time:     0.6s
+  Inference time: 0.0001 ms/sample
+              precision    recall  f1-score   support
+
+         DIG       0.56      0.89      0.69      4000
+        MONO       0.56      0.47      0.51      4000
+        POLY       0.61      0.34      0.44      4000
+
+    accuracy                           0.57     12000
+   macro avg       0.57      0.57      0.54     12000
+weighted avg       0.57      0.57      0.54     12000
+
+
+============================================================
+Training C2_RF...
+  CV accuracy:    0.5721 ± 0.0053
+  Val accuracy:   0.5678
+  Test accuracy:  0.5717
+  Train time:     13.9s
+  Inference time: 0.3482 ms/sample
+              precision    recall  f1-score   support
+
+         DIG       0.57      0.88      0.69      4000
+        MONO       0.56      0.50      0.52      4000
+        POLY       0.59      0.34      0.43      4000
+
+    accuracy                           0.57     12000
+   macro avg       0.57      0.57      0.55     12000
+weighted avg       0.57      0.57      0.55     12000
+
+
+============================================================
+Training C3_HGB...
+  CV accuracy:    0.5804 ± 0.0054
+  Val accuracy:   0.5777
+  Test accuracy:  0.5878
+  Train time:     5.9s
+  Inference time: 0.0304 ms/sample
+              precision    recall  f1-score   support
+
+         DIG       0.59      0.89      0.71      4000
+        MONO       0.57      0.52      0.54      4000
+        POLY       0.62      0.35      0.45      4000
+
+    accuracy                           0.59     12000
+   macro avg       0.59      0.59      0.57     12000
+weighted avg       0.59      0.59      0.57     12000
+
+
+============================================================
+Training C4_Stacking...
+/Users/smitakadam/ciphertext_analysis/.venv/lib/python3.11/site-packages/joblib/externals/loky/process_executor.py:782: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+  CV accuracy:    0.5763 ± 0.0084
+  Val accuracy:   0.5698
+  Test accuracy:  0.5834
+  Train time:     50.1s
+  Inference time: 0.0810 ms/sample
+              precision    recall  f1-score   support
+
+         DIG       0.61      0.83      0.70      4000
+        MONO       0.56      0.53      0.54      4000
+        POLY       0.57      0.40      0.47      4000
+
+    accuracy                           0.58     12000
+   macro avg       0.58      0.58      0.57     12000
+weighted avg       0.58      0.58      0.57     12000
+
+
+============================================================
+Training C5_MLP...
+  CV accuracy:    0.5695 ± 0.0031
+  Val accuracy:   0.5627
+  Test accuracy:  0.5687
+  Train time:     12.8s
+  Inference time: 0.0006 ms/sample
+              precision    recall  f1-score   support
+
+         DIG       0.57      0.86      0.69      4000
+        MONO       0.55      0.55      0.55      4000
+        POLY       0.61      0.29      0.39      4000
+
+    accuracy                           0.57     12000
+   macro avg       0.58      0.57      0.54     12000
+weighted avg       0.58      0.57      0.54     12000
+
+
+Feature importances (Random Forest):
+             feature  importance
+  loglik_best_caesar    0.159713
+ chi2_english_direct    0.138007
+    chi2_best_caesar    0.133713
+chi2_best_caesar_2nd    0.123649
+      length_is_even    0.097913
+ bigram_chi2_english    0.085688
+chi2_best_period_col    0.053332
+          acf_argmax    0.024883
+      bigram_entropy    0.023303
+              length    0.022782
+             entropy    0.022537
+     top_bigram_freq    0.019298
+        chi2_uniform    0.016075
+                  ic    0.014341
+      best_period_ic    0.012976
+    max_unigram_freq    0.012037
+             ic_even    0.010857
+   ic_even_odd_delta    0.010840
+              ic_odd    0.008743
+             acf_max    0.007515
+           bigram_ic    0.001796
+
+============================================================
+Best model: C3_HGB (test accuracy: 0.5878)
+
+Results saved to results/classical_results.csv
+
+╭─────────────┬─────────────────┬───────────────────────────┬────────────────╮
+│ model_id    │   test_accuracy │   inference_ms_per_sample │   train_time_s │
+├─────────────┼─────────────────┼───────────────────────────┼────────────────┤
+│ C1_LogReg   │          0.5669 │                    0.0001 │         0.6030 │
+│ C2_RF       │          0.5717 │                    0.3482 │        13.9120 │
+│ C3_HGB      │          0.5878 │                    0.0304 │         5.9280 │
+│ C4_Stacking │          0.5834 │                    0.0810 │        50.1350 │
+│ C5_MLP      │          0.5687 │                    0.0006 │        12.7520 │
+╰─────────────┴─────────────────┴───────────────────────────┴────────────────╯
+Saved model to models/classical/best_model.joblib

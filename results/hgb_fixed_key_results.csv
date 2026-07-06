@@ -1,0 +1,13 @@
+model,sweep,n_features,n_per_class,n_total,accuracy,feature_set
+HGB,top_k_features,8,60,180,0.7477777777777778,top_8_ablation
+HGB,top_k_features,8,100,300,0.7377777777777778,top_8_ablation
+HGB,top_k_features,8,200,600,0.7655555555555555,top_8_ablation
+HGB,top_k_features,10,60,180,0.7444444444444445,top_10_ablation
+HGB,top_k_features,10,100,300,0.7455555555555555,top_10_ablation
+HGB,top_k_features,10,200,600,0.7777777777777778,top_10_ablation
+HGB,top_k_features,12,60,180,0.75,top_12_ablation
+HGB,top_k_features,12,100,300,0.7444444444444445,top_12_ablation
+HGB,top_k_features,12,200,600,0.7644444444444445,top_12_ablation
+HGB,all_features,33,60,180,0.7933333333333333,all_33
+HGB,all_features,33,100,300,0.81,all_33
+HGB,all_features,33,200,600,0.8044444444444444,all_33
