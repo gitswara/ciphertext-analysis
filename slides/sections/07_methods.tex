@@ -1,0 +1,71 @@
+% ============================================================== METHODS
+\section{Methods}
+
+\begin{frame}{Benchmark design}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \textbf{Real-English world}
+    \begin{itemize}
+      \item Plaintext: 11 Project Gutenberg novels; test books never seen in training.
+      \item 6 training families + 4 held-out (Beaufort, autokey, Hill, random).
+      \item Lengths 10--200; \alert{every ciphertext exactly $L$ letters} --- length can't leak the answer.
+      \item Fresh random key for every sample.
+      \item $\approx$227{,}000 ciphertexts.
+    \end{itemize}
+    \column{0.47\textwidth}
+    \textbf{Exact world}
+    \begin{itemize}
+      \item Plaintext \emph{generated} from an order-3 Markov model of English.
+      \item Families with enumerable keys: Caesar, affine, Vigen\`ere \& Beaufort ($d \le 3$), columnar, random.
+      \item Same model used to score $\Rightarrow$ posterior is \alert{exactly} optimal.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Three ways to identify a cipher}
+  \begin{columns}[T]
+    \column{0.32\textwidth}
+    \textbf{1. Statistics + ML}
+    \begin{itemize}\small
+      \item 36 features: IC, column IC per period, lag coincidences, sorted-frequency profile, Playfair invariants, cheap decode scores.
+      \item Gradient-boosted trees.
+      \item Fast: $<$1 ms per text.
+    \end{itemize}
+    \column{0.32\textwidth}
+    \textbf{2. Attack every hypothesis}
+    \begin{itemize}\small
+      \item For each family, search for the best key and score the decryption with an English quadgram model.
+      \item Exhaustive where possible; simulated annealing for substitution \& Playfair.
+      \item $\sim$1--5 s per text.
+    \end{itemize}
+    \column{0.32\textwidth}
+    \textbf{3. Exact Bayes}
+    \[ P(f \mid c) \propto \frac{1}{|\mathcal{K}_f|}\sum_{k \in \mathcal{K}_f} P_{\mathrm{LM}}\big(D_k(c)\big) \]
+    \begin{itemize}\small
+      \item Sum over \emph{all} keys ($\approx$83{,}000).
+      \item No method can do better.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{A surprise: wrong keys can beat the right one}
+  \begin{columns}[c]
+    \column{0.55\textwidth}
+    \small
+    \begin{tabular}{lrr}
+      \toprule
+      & \multicolumn{2}{c}{best decryption $-$ true plaintext} \\
+      Length & substitution & Playfair \\
+      \midrule
+      \searchGapRows \\
+      \bottomrule
+    \end{tabular}
+    \\[0.3em]{\scriptsize\color{ink2} log$_{10}$ quadgram score; median over 200 test texts per cell}
+    \column{0.42\textwidth}
+    \begin{itemize}
+      \item At 20 letters the search finds keys whose ``decryption'' is \alert{more English than the real plaintext}.
+      \item That's the unicity distance in action.
+      \item At 100--200 letters our Playfair search falls short of the true key --- we report this \emph{search gap} rather than hide it.
+    \end{itemize}
+  \end{columns}
+\end{frame}

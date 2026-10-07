@@ -1,0 +1,41 @@
+% ============================================================== HOOK
+\begin{frame}[standout]
+  \Large\code{QNXEPKTMDCGN}\\[1.2em]
+  \normalsize Twelve letters. Which cipher made them?
+\end{frame}
+
+\begin{frame}{Why this question matters}
+  \begin{itemize}
+    \item Every attack on a cipher starts with a guess: \alert{what kind of cipher is this?}
+    \item Classical cryptanalysis assumes you have \emph{a lot} of ciphertext.
+    \item Real intercepts, archive fragments and puzzle challenges are often \alert{short}.
+  \end{itemize}
+  \vspace{1em}
+  \begin{block}{Today's question}
+    At what length does identifying the cipher become \emph{possible at all} ---\\
+    and how close do statistics, machine learning and a quantum model get to that limit?
+  \end{block}
+\end{frame}
+
+\begin{frame}{Roadmap}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \textbf{Part 1 --- the ciphers}
+    \begin{enumerate}
+      \item Alphabet as clock arithmetic
+      \item Monoalphabetic: Caesar, affine, substitution
+      \item Polyalphabetic: Vigen\`ere, Beaufort, autokey
+      \item Digraphic \& transposition: Playfair, Hill, columnar
+      \item Information theory: how much text is enough?
+    \end{enumerate}
+    \column{0.48\textwidth}
+    \textbf{Part 2 --- the research}
+    \begin{enumerate}\setcounter{enumi}{5}
+      \item The identification problem \& prior work
+      \item Three identifiers, one benchmark
+      \item The exact limit (Bayes-optimal)
+      \item A Z$_{26}$ quantum kernel, done carefully
+      \item Live demo: ``too short to tell''
+    \end{enumerate}
+  \end{columns}
+\end{frame}

@@ -1,0 +1,1001 @@
+family,length,verdict,outcome,group
+caesar,16,caesar,correct,known
+caesar,16,caesar,correct,known
+caesar,16,caesar,correct,known
+caesar,16,caesar,correct,known
+caesar,16,NO KNOWN FAMILY FITS,flagged_unknown,known
+caesar,16,caesar,correct,known
+caesar,16,caesar,correct,known
+caesar,16,caesar,correct,known
+caesar,16,caesar,correct,known
+caesar,16,caesar,correct,known
+caesar,16,caesar,correct,known
+caesar,16,caesar,correct,known
+caesar,16,caesar,correct,known
+caesar,16,caesar,correct,known
+caesar,16,caesar,correct,known
+caesar,16,caesar,correct,known
+caesar,16,caesar,correct,known
+caesar,16,caesar,correct,known
+caesar,16,caesar,correct,known
+caesar,16,caesar,correct,known
+affine,16,affine,correct,known
+affine,16,affine,correct,known
+affine,16,affine,correct,known
+affine,16,affine,correct,known
+affine,16,affine,correct,known
+affine,16,affine,correct,known
+affine,16,affine,correct,known
+affine,16,affine,correct,known
+affine,16,TOO SHORT TO TELL,abstain,known
+affine,16,affine,correct,known
+affine,16,affine,correct,known
+affine,16,affine,correct,known
+affine,16,affine,correct,known
+affine,16,affine,correct,known
+affine,16,affine,correct,known
+affine,16,affine,correct,known
+affine,16,affine,correct,known
+affine,16,affine,correct,known
+affine,16,affine,correct,known
+affine,16,affine,correct,known
+substitution,16,TOO SHORT TO TELL,abstain,known
+substitution,16,vigenere,wrong,known
+substitution,16,substitution,correct,known
+substitution,16,vigenere,wrong,known
+substitution,16,TOO SHORT TO TELL,abstain,known
+substitution,16,substitution,correct,known
+substitution,16,TOO SHORT TO TELL,abstain,known
+substitution,16,TOO SHORT TO TELL,abstain,known
+substitution,16,playfair,wrong,known
+substitution,16,NO KNOWN FAMILY FITS,flagged_unknown,known
+substitution,16,TOO SHORT TO TELL,abstain,known
+substitution,16,TOO SHORT TO TELL,abstain,known
+substitution,16,TOO SHORT TO TELL,abstain,known
+substitution,16,TOO SHORT TO TELL,abstain,known
+substitution,16,TOO SHORT TO TELL,abstain,known
+substitution,16,substitution,correct,known
+substitution,16,TOO SHORT TO TELL,abstain,known
+substitution,16,substitution,correct,known
+substitution,16,TOO SHORT TO TELL,abstain,known
+substitution,16,TOO SHORT TO TELL,abstain,known
+vigenere,16,TOO SHORT TO TELL,abstain,known
+vigenere,16,vigenere,correct,known
+vigenere,16,TOO SHORT TO TELL,abstain,known
+vigenere,16,TOO SHORT TO TELL,abstain,known
+vigenere,16,vigenere,correct,known
+vigenere,16,TOO SHORT TO TELL,abstain,known
+vigenere,16,vigenere,correct,known
+vigenere,16,TOO SHORT TO TELL,abstain,known
+vigenere,16,TOO SHORT TO TELL,abstain,known
+vigenere,16,TOO SHORT TO TELL,abstain,known
+vigenere,16,TOO SHORT TO TELL,abstain,known
+vigenere,16,substitution,wrong,known
+vigenere,16,NO KNOWN FAMILY FITS,flagged_unknown,known
+vigenere,16,substitution,wrong,known
+vigenere,16,TOO SHORT TO TELL,abstain,known
+vigenere,16,TOO SHORT TO TELL,abstain,known
+vigenere,16,TOO SHORT TO TELL,abstain,known
+vigenere,16,TOO SHORT TO TELL,abstain,known
+vigenere,16,substitution,wrong,known
+vigenere,16,TOO SHORT TO TELL,abstain,known
+playfair,16,TOO SHORT TO TELL,abstain,known
+playfair,16,TOO SHORT TO TELL,abstain,known
+playfair,16,TOO SHORT TO TELL,abstain,known
+playfair,16,TOO SHORT TO TELL,abstain,known
+playfair,16,TOO SHORT TO TELL,abstain,known
+playfair,16,TOO SHORT TO TELL,abstain,known
+playfair,16,NO KNOWN FAMILY FITS,flagged_unknown,known
+playfair,16,TOO SHORT TO TELL,abstain,known
+playfair,16,playfair,correct,known
+playfair,16,TOO SHORT TO TELL,abstain,known
+playfair,16,TOO SHORT TO TELL,abstain,known
+playfair,16,TOO SHORT TO TELL,abstain,known
+playfair,16,TOO SHORT TO TELL,abstain,known
+playfair,16,TOO SHORT TO TELL,abstain,known
+playfair,16,TOO SHORT TO TELL,abstain,known
+playfair,16,TOO SHORT TO TELL,abstain,known
+playfair,16,TOO SHORT TO TELL,abstain,known
+playfair,16,TOO SHORT TO TELL,abstain,known
+playfair,16,TOO SHORT TO TELL,abstain,known
+playfair,16,TOO SHORT TO TELL,abstain,known
+columnar,16,columnar,correct,known
+columnar,16,columnar,correct,known
+columnar,16,columnar,correct,known
+columnar,16,columnar,correct,known
+columnar,16,columnar,correct,known
+columnar,16,columnar,correct,known
+columnar,16,columnar,correct,known
+columnar,16,columnar,correct,known
+columnar,16,columnar,correct,known
+columnar,16,TOO SHORT TO TELL,abstain,known
+columnar,16,columnar,correct,known
+columnar,16,TOO SHORT TO TELL,abstain,known
+columnar,16,columnar,correct,known
+columnar,16,columnar,correct,known
+columnar,16,columnar,correct,known
+columnar,16,NO KNOWN FAMILY FITS,flagged_unknown,known
+columnar,16,columnar,correct,known
+columnar,16,columnar,correct,known
+columnar,16,columnar,correct,known
+columnar,16,columnar,correct,known
+caesar,24,caesar,correct,known
+caesar,24,caesar,correct,known
+caesar,24,caesar,correct,known
+caesar,24,caesar,correct,known
+caesar,24,caesar,correct,known
+caesar,24,caesar,correct,known
+caesar,24,caesar,correct,known
+caesar,24,caesar,correct,known
+caesar,24,caesar,correct,known
+caesar,24,caesar,correct,known
+caesar,24,caesar,correct,known
+caesar,24,caesar,correct,known
+caesar,24,caesar,correct,known
+caesar,24,caesar,correct,known
+caesar,24,caesar,correct,known
+caesar,24,caesar,correct,known
+caesar,24,caesar,correct,known
+caesar,24,caesar,correct,known
+caesar,24,caesar,correct,known
+caesar,24,caesar,correct,known
+affine,24,affine,correct,known
+affine,24,affine,correct,known
+affine,24,affine,correct,known
+affine,24,affine,correct,known
+affine,24,affine,correct,known
+affine,24,affine,correct,known
+affine,24,affine,correct,known
+affine,24,affine,correct,known
+affine,24,affine,correct,known
+affine,24,affine,correct,known
+affine,24,affine,correct,known
+affine,24,affine,correct,known
+affine,24,affine,correct,known
+affine,24,affine,correct,known
+affine,24,affine,correct,known
+affine,24,affine,correct,known
+affine,24,affine,correct,known
+affine,24,affine,correct,known
+affine,24,affine,correct,known
+affine,24,affine,correct,known
+substitution,24,TOO SHORT TO TELL,abstain,known
+substitution,24,NO KNOWN FAMILY FITS,flagged_unknown,known
+substitution,24,substitution,correct,known
+substitution,24,playfair,wrong,known
+substitution,24,TOO SHORT TO TELL,abstain,known
+substitution,24,TOO SHORT TO TELL,abstain,known
+substitution,24,TOO SHORT TO TELL,abstain,known
+substitution,24,substitution,correct,known
+substitution,24,substitution,correct,known
+substitution,24,substitution,correct,known
+substitution,24,TOO SHORT TO TELL,abstain,known
+substitution,24,TOO SHORT TO TELL,abstain,known
+substitution,24,TOO SHORT TO TELL,abstain,known
+substitution,24,substitution,correct,known
+substitution,24,TOO SHORT TO TELL,abstain,known
+substitution,24,TOO SHORT TO TELL,abstain,known
+substitution,24,substitution,correct,known
+substitution,24,TOO SHORT TO TELL,abstain,known
+substitution,24,substitution,correct,known
+substitution,24,NO KNOWN FAMILY FITS,flagged_unknown,known
+vigenere,24,TOO SHORT TO TELL,abstain,known
+vigenere,24,TOO SHORT TO TELL,abstain,known
+vigenere,24,TOO SHORT TO TELL,abstain,known
+vigenere,24,vigenere,correct,known
+vigenere,24,TOO SHORT TO TELL,abstain,known
+vigenere,24,TOO SHORT TO TELL,abstain,known
+vigenere,24,vigenere,correct,known
+vigenere,24,playfair,wrong,known
+vigenere,24,playfair,wrong,known
+vigenere,24,vigenere,correct,known
+vigenere,24,substitution,wrong,known
+vigenere,24,vigenere,correct,known
+vigenere,24,vigenere,correct,known
+vigenere,24,TOO SHORT TO TELL,abstain,known
+vigenere,24,vigenere,correct,known
+vigenere,24,vigenere,correct,known
+vigenere,24,substitution,wrong,known
+vigenere,24,TOO SHORT TO TELL,abstain,known
+vigenere,24,vigenere,correct,known
+vigenere,24,playfair,wrong,known
+playfair,24,playfair,correct,known
+playfair,24,playfair,correct,known
+playfair,24,TOO SHORT TO TELL,abstain,known
+playfair,24,playfair,correct,known
+playfair,24,playfair,correct,known
+playfair,24,playfair,correct,known
+playfair,24,playfair,correct,known
+playfair,24,playfair,correct,known
+playfair,24,playfair,correct,known
+playfair,24,TOO SHORT TO TELL,abstain,known
+playfair,24,TOO SHORT TO TELL,abstain,known
+playfair,24,playfair,correct,known
+playfair,24,TOO SHORT TO TELL,abstain,known
+playfair,24,playfair,correct,known
+playfair,24,playfair,correct,known
+playfair,24,playfair,correct,known
+playfair,24,playfair,correct,known
+playfair,24,playfair,correct,known
+playfair,24,playfair,correct,known
+playfair,24,TOO SHORT TO TELL,abstain,known
+columnar,24,columnar,correct,known
+columnar,24,columnar,correct,known
+columnar,24,columnar,correct,known
+columnar,24,columnar,correct,known
+columnar,24,columnar,correct,known
+columnar,24,columnar,correct,known
+columnar,24,TOO SHORT TO TELL,abstain,known
+columnar,24,columnar,correct,known
+columnar,24,columnar,correct,known
+columnar,24,columnar,correct,known
+columnar,24,columnar,correct,known
+columnar,24,NO KNOWN FAMILY FITS,flagged_unknown,known
+columnar,24,columnar,correct,known
+columnar,24,columnar,correct,known
+columnar,24,columnar,correct,known
+columnar,24,columnar,correct,known
+columnar,24,columnar,correct,known
+columnar,24,TOO SHORT TO TELL,abstain,known
+columnar,24,columnar,correct,known
+columnar,24,columnar,correct,known
+caesar,40,caesar,correct,known
+caesar,40,caesar,correct,known
+caesar,40,caesar,correct,known
+caesar,40,caesar,correct,known
+caesar,40,caesar,correct,known
+caesar,40,caesar,correct,known
+caesar,40,caesar,correct,known
+caesar,40,caesar,correct,known
+caesar,40,caesar,correct,known
+caesar,40,caesar,correct,known
+caesar,40,caesar,correct,known
+caesar,40,caesar,correct,known
+caesar,40,caesar,correct,known
+caesar,40,caesar,correct,known
+caesar,40,caesar,correct,known
+caesar,40,caesar,correct,known
+caesar,40,caesar,correct,known
+caesar,40,caesar,correct,known
+caesar,40,caesar,correct,known
+caesar,40,caesar,correct,known
+affine,40,affine,correct,known
+affine,40,affine,correct,known
+affine,40,affine,correct,known
+affine,40,affine,correct,known
+affine,40,affine,correct,known
+affine,40,affine,correct,known
+affine,40,affine,correct,known
+affine,40,affine,correct,known
+affine,40,affine,correct,known
+affine,40,affine,correct,known
+affine,40,affine,correct,known
+affine,40,affine,correct,known
+affine,40,affine,correct,known
+affine,40,affine,correct,known
+affine,40,affine,correct,known
+affine,40,affine,correct,known
+affine,40,affine,correct,known
+affine,40,affine,correct,known
+affine,40,affine,correct,known
+affine,40,affine,correct,known
+substitution,40,playfair,wrong,known
+substitution,40,substitution,correct,known
+substitution,40,substitution,correct,known
+substitution,40,substitution,correct,known
+substitution,40,substitution,correct,known
+substitution,40,playfair,wrong,known
+substitution,40,substitution,correct,known
+substitution,40,TOO SHORT TO TELL,abstain,known
+substitution,40,substitution,correct,known
+substitution,40,playfair,wrong,known
+substitution,40,substitution,correct,known
+substitution,40,NO KNOWN FAMILY FITS,flagged_unknown,known
+substitution,40,substitution,correct,known
+substitution,40,NO KNOWN FAMILY FITS,flagged_unknown,known
+substitution,40,TOO SHORT TO TELL,abstain,known
+substitution,40,substitution,correct,known
+substitution,40,substitution,correct,known
+substitution,40,NO KNOWN FAMILY FITS,flagged_unknown,known
+substitution,40,substitution,correct,known
+substitution,40,substitution,correct,known
+vigenere,40,vigenere,correct,known
+vigenere,40,vigenere,correct,known
+vigenere,40,vigenere,correct,known
+vigenere,40,vigenere,correct,known
+vigenere,40,vigenere,correct,known
+vigenere,40,substitution,wrong,known
+vigenere,40,vigenere,correct,known
+vigenere,40,playfair,wrong,known
+vigenere,40,TOO SHORT TO TELL,abstain,known
+vigenere,40,vigenere,correct,known
+vigenere,40,substitution,wrong,known
+vigenere,40,vigenere,correct,known
+vigenere,40,substitution,wrong,known
+vigenere,40,substitution,wrong,known
+vigenere,40,vigenere,correct,known
+vigenere,40,playfair,wrong,known
+vigenere,40,NO KNOWN FAMILY FITS,flagged_unknown,known
+vigenere,40,playfair,wrong,known
+vigenere,40,playfair,wrong,known
+vigenere,40,vigenere,correct,known
+playfair,40,playfair,correct,known
+playfair,40,playfair,correct,known
+playfair,40,playfair,correct,known
+playfair,40,TOO SHORT TO TELL,abstain,known
+playfair,40,playfair,correct,known
+playfair,40,playfair,correct,known
+playfair,40,playfair,correct,known
+playfair,40,playfair,correct,known
+playfair,40,playfair,correct,known
+playfair,40,playfair,correct,known
+playfair,40,playfair,correct,known
+playfair,40,playfair,correct,known
+playfair,40,TOO SHORT TO TELL,abstain,known
+playfair,40,playfair,correct,known
+playfair,40,playfair,correct,known
+playfair,40,playfair,correct,known
+playfair,40,playfair,correct,known
+playfair,40,playfair,correct,known
+playfair,40,playfair,correct,known
+playfair,40,playfair,correct,known
+columnar,40,columnar,correct,known
+columnar,40,columnar,correct,known
+columnar,40,NO KNOWN FAMILY FITS,flagged_unknown,known
+columnar,40,columnar,correct,known
+columnar,40,columnar,correct,known
+columnar,40,columnar,correct,known
+columnar,40,columnar,correct,known
+columnar,40,columnar,correct,known
+columnar,40,columnar,correct,known
+columnar,40,NO KNOWN FAMILY FITS,flagged_unknown,known
+columnar,40,columnar,correct,known
+columnar,40,columnar,correct,known
+columnar,40,columnar,correct,known
+columnar,40,columnar,correct,known
+columnar,40,columnar,correct,known
+columnar,40,columnar,correct,known
+columnar,40,columnar,correct,known
+columnar,40,columnar,correct,known
+columnar,40,NO KNOWN FAMILY FITS,flagged_unknown,known
+columnar,40,columnar,correct,known
+caesar,60,NO KNOWN FAMILY FITS,flagged_unknown,known
+caesar,60,caesar,correct,known
+caesar,60,NO KNOWN FAMILY FITS,flagged_unknown,known
+caesar,60,caesar,correct,known
+caesar,60,caesar,correct,known
+caesar,60,caesar,correct,known
+caesar,60,caesar,correct,known
+caesar,60,caesar,correct,known
+caesar,60,caesar,correct,known
+caesar,60,caesar,correct,known
+caesar,60,caesar,correct,known
+caesar,60,caesar,correct,known
+caesar,60,caesar,correct,known
+caesar,60,caesar,correct,known
+caesar,60,caesar,correct,known
+caesar,60,caesar,correct,known
+caesar,60,caesar,correct,known
+caesar,60,caesar,correct,known
+caesar,60,caesar,correct,known
+caesar,60,caesar,correct,known
+affine,60,affine,correct,known
+affine,60,affine,correct,known
+affine,60,affine,correct,known
+affine,60,affine,correct,known
+affine,60,affine,correct,known
+affine,60,affine,correct,known
+affine,60,affine,correct,known
+affine,60,affine,correct,known
+affine,60,affine,correct,known
+affine,60,affine,correct,known
+affine,60,affine,correct,known
+affine,60,affine,correct,known
+affine,60,affine,correct,known
+affine,60,affine,correct,known
+affine,60,affine,correct,known
+affine,60,affine,correct,known
+affine,60,affine,correct,known
+affine,60,affine,correct,known
+affine,60,affine,correct,known
+affine,60,affine,correct,known
+substitution,60,substitution,correct,known
+substitution,60,substitution,correct,known
+substitution,60,substitution,correct,known
+substitution,60,TOO SHORT TO TELL,abstain,known
+substitution,60,substitution,correct,known
+substitution,60,substitution,correct,known
+substitution,60,substitution,correct,known
+substitution,60,substitution,correct,known
+substitution,60,substitution,correct,known
+substitution,60,substitution,correct,known
+substitution,60,substitution,correct,known
+substitution,60,substitution,correct,known
+substitution,60,playfair,wrong,known
+substitution,60,playfair,wrong,known
+substitution,60,substitution,correct,known
+substitution,60,substitution,correct,known
+substitution,60,playfair,wrong,known
+substitution,60,substitution,correct,known
+substitution,60,substitution,correct,known
+substitution,60,substitution,correct,known
+vigenere,60,NO KNOWN FAMILY FITS,flagged_unknown,known
+vigenere,60,vigenere,correct,known
+vigenere,60,vigenere,correct,known
+vigenere,60,vigenere,correct,known
+vigenere,60,vigenere,correct,known
+vigenere,60,vigenere,correct,known
+vigenere,60,vigenere,correct,known
+vigenere,60,vigenere,correct,known
+vigenere,60,vigenere,correct,known
+vigenere,60,vigenere,correct,known
+vigenere,60,vigenere,correct,known
+vigenere,60,vigenere,correct,known
+vigenere,60,vigenere,correct,known
+vigenere,60,vigenere,correct,known
+vigenere,60,vigenere,correct,known
+vigenere,60,vigenere,correct,known
+vigenere,60,vigenere,correct,known
+vigenere,60,TOO SHORT TO TELL,abstain,known
+vigenere,60,vigenere,correct,known
+vigenere,60,substitution,wrong,known
+playfair,60,playfair,correct,known
+playfair,60,playfair,correct,known
+playfair,60,NO KNOWN FAMILY FITS,flagged_unknown,known
+playfair,60,TOO SHORT TO TELL,abstain,known
+playfair,60,playfair,correct,known
+playfair,60,playfair,correct,known
+playfair,60,playfair,correct,known
+playfair,60,playfair,correct,known
+playfair,60,playfair,correct,known
+playfair,60,playfair,correct,known
+playfair,60,playfair,correct,known
+playfair,60,playfair,correct,known
+playfair,60,playfair,correct,known
+playfair,60,playfair,correct,known
+playfair,60,playfair,correct,known
+playfair,60,playfair,correct,known
+playfair,60,playfair,correct,known
+playfair,60,playfair,correct,known
+playfair,60,playfair,correct,known
+playfair,60,playfair,correct,known
+columnar,60,columnar,correct,known
+columnar,60,columnar,correct,known
+columnar,60,columnar,correct,known
+columnar,60,columnar,correct,known
+columnar,60,columnar,correct,known
+columnar,60,columnar,correct,known
+columnar,60,columnar,correct,known
+columnar,60,columnar,correct,known
+columnar,60,columnar,correct,known
+columnar,60,columnar,correct,known
+columnar,60,columnar,correct,known
+columnar,60,columnar,correct,known
+columnar,60,columnar,correct,known
+columnar,60,columnar,correct,known
+columnar,60,columnar,correct,known
+columnar,60,columnar,correct,known
+columnar,60,columnar,correct,known
+columnar,60,columnar,correct,known
+columnar,60,columnar,correct,known
+columnar,60,columnar,correct,known
+caesar,100,caesar,correct,known
+caesar,100,caesar,correct,known
+caesar,100,caesar,correct,known
+caesar,100,caesar,correct,known
+caesar,100,NO KNOWN FAMILY FITS,flagged_unknown,known
+caesar,100,caesar,correct,known
+caesar,100,NO KNOWN FAMILY FITS,flagged_unknown,known
+caesar,100,caesar,correct,known
+caesar,100,caesar,correct,known
+caesar,100,caesar,correct,known
+caesar,100,caesar,correct,known
+caesar,100,caesar,correct,known
+caesar,100,caesar,correct,known
+caesar,100,caesar,correct,known
+caesar,100,caesar,correct,known
+caesar,100,caesar,correct,known
+caesar,100,caesar,correct,known
+caesar,100,caesar,correct,known
+caesar,100,caesar,correct,known
+caesar,100,caesar,correct,known
+affine,100,affine,correct,known
+affine,100,affine,correct,known
+affine,100,affine,correct,known
+affine,100,affine,correct,known
+affine,100,affine,correct,known
+affine,100,affine,correct,known
+affine,100,affine,correct,known
+affine,100,affine,correct,known
+affine,100,affine,correct,known
+affine,100,affine,correct,known
+affine,100,affine,correct,known
+affine,100,affine,correct,known
+affine,100,affine,correct,known
+affine,100,affine,correct,known
+affine,100,affine,correct,known
+affine,100,affine,correct,known
+affine,100,affine,correct,known
+affine,100,affine,correct,known
+affine,100,affine,correct,known
+affine,100,affine,correct,known
+substitution,100,substitution,correct,known
+substitution,100,substitution,correct,known
+substitution,100,substitution,correct,known
+substitution,100,TOO SHORT TO TELL,abstain,known
+substitution,100,substitution,correct,known
+substitution,100,substitution,correct,known
+substitution,100,substitution,correct,known
+substitution,100,substitution,correct,known
+substitution,100,playfair,wrong,known
+substitution,100,substitution,correct,known
+substitution,100,substitution,correct,known
+substitution,100,substitution,correct,known
+substitution,100,substitution,correct,known
+substitution,100,NO KNOWN FAMILY FITS,flagged_unknown,known
+substitution,100,substitution,correct,known
+substitution,100,substitution,correct,known
+substitution,100,substitution,correct,known
+substitution,100,substitution,correct,known
+substitution,100,substitution,correct,known
+substitution,100,substitution,correct,known
+vigenere,100,vigenere,correct,known
+vigenere,100,vigenere,correct,known
+vigenere,100,vigenere,correct,known
+vigenere,100,vigenere,correct,known
+vigenere,100,vigenere,correct,known
+vigenere,100,vigenere,correct,known
+vigenere,100,vigenere,correct,known
+vigenere,100,vigenere,correct,known
+vigenere,100,vigenere,correct,known
+vigenere,100,vigenere,correct,known
+vigenere,100,vigenere,correct,known
+vigenere,100,vigenere,correct,known
+vigenere,100,vigenere,correct,known
+vigenere,100,vigenere,correct,known
+vigenere,100,vigenere,correct,known
+vigenere,100,vigenere,correct,known
+vigenere,100,vigenere,correct,known
+vigenere,100,vigenere,correct,known
+vigenere,100,vigenere,correct,known
+vigenere,100,vigenere,correct,known
+playfair,100,playfair,correct,known
+playfair,100,playfair,correct,known
+playfair,100,playfair,correct,known
+playfair,100,playfair,correct,known
+playfair,100,playfair,correct,known
+playfair,100,playfair,correct,known
+playfair,100,playfair,correct,known
+playfair,100,playfair,correct,known
+playfair,100,playfair,correct,known
+playfair,100,playfair,correct,known
+playfair,100,playfair,correct,known
+playfair,100,playfair,correct,known
+playfair,100,playfair,correct,known
+playfair,100,playfair,correct,known
+playfair,100,playfair,correct,known
+playfair,100,playfair,correct,known
+playfair,100,playfair,correct,known
+playfair,100,playfair,correct,known
+playfair,100,playfair,correct,known
+playfair,100,playfair,correct,known
+columnar,100,columnar,correct,known
+columnar,100,columnar,correct,known
+columnar,100,columnar,correct,known
+columnar,100,columnar,correct,known
+columnar,100,columnar,correct,known
+columnar,100,columnar,correct,known
+columnar,100,columnar,correct,known
+columnar,100,columnar,correct,known
+columnar,100,columnar,correct,known
+columnar,100,columnar,correct,known
+columnar,100,columnar,correct,known
+columnar,100,columnar,correct,known
+columnar,100,columnar,correct,known
+columnar,100,columnar,correct,known
+columnar,100,columnar,correct,known
+columnar,100,columnar,correct,known
+columnar,100,columnar,correct,known
+columnar,100,columnar,correct,known
+columnar,100,columnar,correct,known
+columnar,100,columnar,correct,known
+beaufort,16,substitution,wrong,unseen
+beaufort,16,TOO SHORT TO TELL,abstain,unseen
+beaufort,16,TOO SHORT TO TELL,abstain,unseen
+beaufort,16,TOO SHORT TO TELL,abstain,unseen
+beaufort,16,playfair,wrong,unseen
+beaufort,16,TOO SHORT TO TELL,abstain,unseen
+beaufort,16,TOO SHORT TO TELL,abstain,unseen
+beaufort,16,TOO SHORT TO TELL,abstain,unseen
+beaufort,16,TOO SHORT TO TELL,abstain,unseen
+beaufort,16,TOO SHORT TO TELL,abstain,unseen
+beaufort,16,TOO SHORT TO TELL,abstain,unseen
+beaufort,16,TOO SHORT TO TELL,abstain,unseen
+beaufort,16,vigenere,wrong,unseen
+beaufort,16,vigenere,wrong,unseen
+beaufort,16,TOO SHORT TO TELL,abstain,unseen
+beaufort,16,vigenere,wrong,unseen
+beaufort,16,vigenere,wrong,unseen
+beaufort,16,vigenere,wrong,unseen
+beaufort,16,TOO SHORT TO TELL,abstain,unseen
+beaufort,16,TOO SHORT TO TELL,abstain,unseen
+autokey,16,TOO SHORT TO TELL,abstain,unseen
+autokey,16,TOO SHORT TO TELL,abstain,unseen
+autokey,16,TOO SHORT TO TELL,abstain,unseen
+autokey,16,TOO SHORT TO TELL,abstain,unseen
+autokey,16,TOO SHORT TO TELL,abstain,unseen
+autokey,16,TOO SHORT TO TELL,abstain,unseen
+autokey,16,TOO SHORT TO TELL,abstain,unseen
+autokey,16,TOO SHORT TO TELL,abstain,unseen
+autokey,16,TOO SHORT TO TELL,abstain,unseen
+autokey,16,TOO SHORT TO TELL,abstain,unseen
+autokey,16,TOO SHORT TO TELL,abstain,unseen
+autokey,16,TOO SHORT TO TELL,abstain,unseen
+autokey,16,TOO SHORT TO TELL,abstain,unseen
+autokey,16,TOO SHORT TO TELL,abstain,unseen
+autokey,16,playfair,wrong,unseen
+autokey,16,TOO SHORT TO TELL,abstain,unseen
+autokey,16,TOO SHORT TO TELL,abstain,unseen
+autokey,16,TOO SHORT TO TELL,abstain,unseen
+autokey,16,TOO SHORT TO TELL,abstain,unseen
+autokey,16,vigenere,wrong,unseen
+hill2,16,substitution,wrong,unseen
+hill2,16,TOO SHORT TO TELL,abstain,unseen
+hill2,16,TOO SHORT TO TELL,abstain,unseen
+hill2,16,vigenere,wrong,unseen
+hill2,16,TOO SHORT TO TELL,abstain,unseen
+hill2,16,TOO SHORT TO TELL,abstain,unseen
+hill2,16,vigenere,wrong,unseen
+hill2,16,TOO SHORT TO TELL,abstain,unseen
+hill2,16,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,16,TOO SHORT TO TELL,abstain,unseen
+hill2,16,TOO SHORT TO TELL,abstain,unseen
+hill2,16,TOO SHORT TO TELL,abstain,unseen
+hill2,16,TOO SHORT TO TELL,abstain,unseen
+hill2,16,TOO SHORT TO TELL,abstain,unseen
+hill2,16,TOO SHORT TO TELL,abstain,unseen
+hill2,16,TOO SHORT TO TELL,abstain,unseen
+hill2,16,TOO SHORT TO TELL,abstain,unseen
+hill2,16,TOO SHORT TO TELL,abstain,unseen
+hill2,16,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,16,substitution,wrong,unseen
+random,16,vigenere,wrong,unseen
+random,16,TOO SHORT TO TELL,abstain,unseen
+random,16,vigenere,wrong,unseen
+random,16,TOO SHORT TO TELL,abstain,unseen
+random,16,TOO SHORT TO TELL,abstain,unseen
+random,16,TOO SHORT TO TELL,abstain,unseen
+random,16,TOO SHORT TO TELL,abstain,unseen
+random,16,vigenere,wrong,unseen
+random,16,playfair,wrong,unseen
+random,16,TOO SHORT TO TELL,abstain,unseen
+random,16,vigenere,wrong,unseen
+random,16,TOO SHORT TO TELL,abstain,unseen
+random,16,TOO SHORT TO TELL,abstain,unseen
+random,16,TOO SHORT TO TELL,abstain,unseen
+random,16,TOO SHORT TO TELL,abstain,unseen
+random,16,TOO SHORT TO TELL,abstain,unseen
+random,16,vigenere,wrong,unseen
+random,16,vigenere,wrong,unseen
+random,16,TOO SHORT TO TELL,abstain,unseen
+random,16,playfair,wrong,unseen
+beaufort,24,vigenere,wrong,unseen
+beaufort,24,vigenere,wrong,unseen
+beaufort,24,TOO SHORT TO TELL,abstain,unseen
+beaufort,24,playfair,wrong,unseen
+beaufort,24,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,24,playfair,wrong,unseen
+beaufort,24,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,24,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,24,TOO SHORT TO TELL,abstain,unseen
+beaufort,24,TOO SHORT TO TELL,abstain,unseen
+beaufort,24,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,24,playfair,wrong,unseen
+beaufort,24,TOO SHORT TO TELL,abstain,unseen
+beaufort,24,playfair,wrong,unseen
+beaufort,24,vigenere,wrong,unseen
+beaufort,24,playfair,wrong,unseen
+beaufort,24,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,24,TOO SHORT TO TELL,abstain,unseen
+beaufort,24,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,24,substitution,wrong,unseen
+autokey,24,TOO SHORT TO TELL,abstain,unseen
+autokey,24,TOO SHORT TO TELL,abstain,unseen
+autokey,24,vigenere,wrong,unseen
+autokey,24,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,24,TOO SHORT TO TELL,abstain,unseen
+autokey,24,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,24,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,24,TOO SHORT TO TELL,abstain,unseen
+autokey,24,playfair,wrong,unseen
+autokey,24,playfair,wrong,unseen
+autokey,24,TOO SHORT TO TELL,abstain,unseen
+autokey,24,vigenere,wrong,unseen
+autokey,24,TOO SHORT TO TELL,abstain,unseen
+autokey,24,substitution,wrong,unseen
+autokey,24,TOO SHORT TO TELL,abstain,unseen
+autokey,24,playfair,wrong,unseen
+autokey,24,vigenere,wrong,unseen
+autokey,24,substitution,wrong,unseen
+autokey,24,playfair,wrong,unseen
+autokey,24,vigenere,wrong,unseen
+hill2,24,TOO SHORT TO TELL,abstain,unseen
+hill2,24,substitution,wrong,unseen
+hill2,24,TOO SHORT TO TELL,abstain,unseen
+hill2,24,vigenere,wrong,unseen
+hill2,24,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,24,vigenere,wrong,unseen
+hill2,24,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,24,TOO SHORT TO TELL,abstain,unseen
+hill2,24,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,24,TOO SHORT TO TELL,abstain,unseen
+hill2,24,TOO SHORT TO TELL,abstain,unseen
+hill2,24,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,24,playfair,wrong,unseen
+hill2,24,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,24,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,24,substitution,wrong,unseen
+hill2,24,TOO SHORT TO TELL,abstain,unseen
+hill2,24,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,24,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,24,substitution,wrong,unseen
+random,24,playfair,wrong,unseen
+random,24,vigenere,wrong,unseen
+random,24,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,24,vigenere,wrong,unseen
+random,24,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,24,substitution,wrong,unseen
+random,24,TOO SHORT TO TELL,abstain,unseen
+random,24,substitution,wrong,unseen
+random,24,playfair,wrong,unseen
+random,24,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,24,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,24,TOO SHORT TO TELL,abstain,unseen
+random,24,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,24,vigenere,wrong,unseen
+random,24,substitution,wrong,unseen
+random,24,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,24,vigenere,wrong,unseen
+random,24,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,24,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,24,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,40,substitution,wrong,unseen
+beaufort,40,substitution,wrong,unseen
+beaufort,40,TOO SHORT TO TELL,abstain,unseen
+beaufort,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,40,TOO SHORT TO TELL,abstain,unseen
+beaufort,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,40,TOO SHORT TO TELL,abstain,unseen
+beaufort,40,TOO SHORT TO TELL,abstain,unseen
+beaufort,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,40,playfair,wrong,unseen
+beaufort,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,40,TOO SHORT TO TELL,abstain,unseen
+autokey,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,40,TOO SHORT TO TELL,abstain,unseen
+autokey,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,40,TOO SHORT TO TELL,abstain,unseen
+autokey,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,40,playfair,wrong,unseen
+autokey,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,40,substitution,wrong,unseen
+autokey,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,40,TOO SHORT TO TELL,abstain,unseen
+autokey,40,TOO SHORT TO TELL,abstain,unseen
+autokey,40,playfair,wrong,unseen
+autokey,40,TOO SHORT TO TELL,abstain,unseen
+autokey,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,40,substitution,wrong,unseen
+hill2,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,40,playfair,wrong,unseen
+hill2,40,TOO SHORT TO TELL,abstain,unseen
+hill2,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,40,TOO SHORT TO TELL,abstain,unseen
+hill2,40,substitution,wrong,unseen
+random,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,40,playfair,wrong,unseen
+random,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,40,playfair,wrong,unseen
+random,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,40,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,60,playfair,wrong,unseen
+beaufort,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,60,TOO SHORT TO TELL,abstain,unseen
+beaufort,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,60,TOO SHORT TO TELL,abstain,unseen
+beaufort,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,60,playfair,wrong,unseen
+autokey,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,60,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+beaufort,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+autokey,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,100,TOO SHORT TO TELL,abstain,unseen
+hill2,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+hill2,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen
+random,100,NO KNOWN FAMILY FITS,flagged_unknown,unseen

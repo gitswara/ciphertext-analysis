@@ -1,0 +1,38 @@
+% ============================================================== INFORMATION THEORY
+\section{How much text is enough?}
+
+\begin{frame}{Shannon (1949): language is redundant}
+  \begin{itemize}
+    \item A random letter carries $\log_2 26 \approx 4.70$ bits.
+    \item English letters are predictable: given the last three letters, the next one carries only
+          \[ H \approx 2.85 \text{ bits} \quad \text{(our order-3 Markov model of English)} \]
+    \item \textbf{Redundancy} $D = 4.70 - H$: bits per letter that ``check'' a decryption.
+    \item Every ciphertext letter lets us reject wrong keys; we need $\approx \log_2|\mathcal{K}|$ bits total.
+  \end{itemize}
+  \begin{block}{Unicity distance}
+    \[ U \approx \frac{\log_2 |\mathcal{K}|}{D} \qquad \text{letters before the \emph{key} is uniquely determined} \]
+  \end{block}
+\end{frame}
+
+\begin{frame}{Unicity distances for our families}
+  \centering
+  \begin{tabular}{lrrr}
+    \toprule
+    Family & $\log_2|\mathcal{K}|$ & $U$ (textbook $D{=}3.2$) & $U$ (our model, $D{=}1.85$) \\
+    \midrule
+    Caesar & 4.6 & 1.5 & 2.5 \\
+    Affine & 8.2 & 2.5 & 4.4 \\
+    Columnar (width $\le 8$) & 15.3 & 4.8 & 8.3 \\
+    Hill $2\times 2$ & 17.3 & 5.4 & 9.3 \\
+    Vigen\`ere (period 5) & 23.5 & 7.3 & 12.7 \\
+    Playfair & 83.7 & 26.2 & 45.3 \\
+    Substitution & 88.4 & 27.6 & 47.8 \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.8em}
+  \begin{itemize}
+    \item Below $U$, \alert{wrong keys produce plausible English}. Decryption is ambiguous.
+    \item Shannon's question is about the \emph{key}. Ours is about the \emph{family}:\\
+          \textbf{how many letters until the family is determined?} No one had measured it.
+  \end{itemize}
+\end{frame}

@@ -1,0 +1,57 @@
+% ============================================================== CLOSE
+\section{Wrapping up}
+
+\begin{frame}{Limitations (honestly)}
+  \begin{itemize}
+    \item The \textbf{exact} limit covers only small-key families and a modelled plaintext source.
+    \item Substitution and Playfair: approximate results only (fixed search budget; we report the search gap).
+    \item English only; synthetic ciphertexts --- real archives have noise, spelling variation, other languages.
+    \item 6 training families, versus 55 in NCID: this is a study of \emph{limits}, not a replacement tool.
+    \item Quantum: simulated, 8 qubits; no hardware noise.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{What's next}
+  \begin{itemize}
+    \item \textbf{Real historical ciphers}: the DECODE archive (nomenclators, homophonic ciphers). ``Is this manuscript long enough to identify?''
+    \item \textbf{Homophonic ciphers}: the most common type in real archives.
+    \item Tighter approximate limits for huge key spaces (annealed importance sampling).
+    \item Tool: a per-length abstention threshold (today's global threshold under-abstains at 40 letters).
+    \item Symmetry-matched quantum kernels for richer groups (affine group, $S_{26}$).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Takeaways}
+  \begin{enumerate}
+    \item Before improving a classifier, ask \alert{what is possible}. For small-key ciphers we can compute it exactly: the family is determined by $\sim$\idDistOne{} letters.
+    \item Statistical ML reaches only \exHgbTwenty{} where \exBayesTwenty{} is possible (20 letters). To identify a cipher, \alert{try to decrypt it}.
+    \item Below the identification distance, the right answer is ``\alert{I can't tell}'' --- and a good tool should say so.
+    \item Quantum models deserve the same scrutiny as any other: matched controls, and checks that the circuit isn't secretly classical.
+  \end{enumerate}
+  \vspace{1em}
+  \centering\large Thank you! \quad {\normalsize\color{ink2} Questions?}
+\end{frame}
+
+\begin{frame}[allowframebreaks]{References}
+  \scriptsize
+  \begin{itemize}
+    \item C.~E.~Shannon. Communication theory of secrecy systems. \emph{Bell System Technical Journal}, 1949.
+    \item M.~E.~Hellman. An extension of the Shannon theory approach to cryptography. \emph{IEEE Trans.\ Inf.\ Theory}, 1977.
+    \item A.~M.~Turing. The applications of probability to cryptography (WWII report). arXiv:1505.04714, 2015.
+    \item F.~T.~Leahy. Use of Bayes factors with a composite hypothesis. \emph{NSA Technical Journal} 9(4), 1964 (declassified).
+    \item M.~Nuhn, K.~Knight. Cipher type detection. \emph{EMNLP}, 2014.
+    \item E.~Leierzopf, V.~Mikhalev, N.~Kopal, B.~Esslinger, H.~Lampesberger, E.~Hermann. Detection of classical cipher types with feature-learning approaches. \emph{AusDM}, 2021.
+    \item R.~Dalton, M.~Stamp. Classifying World War II era ciphers with machine learning. arXiv:2307.00501, 2023.
+    \item Bastian, Esslinger, Hermann, Kopal, Lampesberger. Enhancing classical cipher type detection: prompt engineering with common LLMs versus custom AI models. \emph{HistoCrypt}, 2025.
+    \item B.~Megyesi et al. Decryption of historical manuscripts: the DECRYPT project. \emph{Cryptologia} 44(6), 2020.
+    \item J.~R.~Glick et al. Covariant quantum kernels for data with group structure. \emph{Nature Physics} 20, 2024.
+    \item Y.~Liu, S.~Arunachalam, K.~Temme. A rigorous and robust quantum speed-up in supervised machine learning. \emph{Nature Physics} 17, 2021.
+    \item H.-Y.~Huang et al. Power of data in quantum machine learning. \emph{Nature Communications} 12, 2021.
+    \item S.~Thanasilp, S.~Wang, M.~Cerezo, Z.~Holmes. Exponential concentration in quantum kernel methods. \emph{Nature Communications} 15, 2024.
+    \item J.~Bowles, S.~Ahmed, M.~Schuld. Better than classical? The subtle art of benchmarking quantum machine learning models. arXiv:2403.07059, 2024.
+    \item M.~Schuld, N.~Killoran. Is quantum advantage the right goal for quantum machine learning? \emph{PRX Quantum} 3, 2022.
+    \item M.~Cerezo et al. Does provable absence of barren plateaus imply classical simulability? \emph{Nature Communications} 16, 2025.
+    \item M.~Henderson et al. Quantum advantage without exponential concentration: trainable kernels for symmetry-structured data. arXiv:2509.14337, 2025.
+    \item M.~J.~Cowan. Breaking short Playfair ciphers with the simulated annealing algorithm. \emph{Cryptologia} 32(1), 2008.
+  \end{itemize}
+\end{frame}

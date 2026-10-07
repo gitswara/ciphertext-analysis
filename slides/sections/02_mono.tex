@@ -1,0 +1,108 @@
+% ============================================================== MONOALPHABETIC
+\section{Monoalphabetic ciphers}
+
+\newcommand{\shiftrows}[1]{% #1 = shift
+  \begin{tikzpicture}[x=0.42cm, y=0.8cm, every node/.style={font=\ttfamily\small}]
+    \foreach \i in {0,...,25}{
+      \pgfmathtruncatemacro\j{mod(\i+#1,26)}
+      \node at (\i,1) {\pgfmathparse{int(65+\i)}\char\pgfmathresult};
+      \node[stwo] at (\i,0) {\pgfmathparse{int(65+\j)}\char\pgfmathresult};
+      \draw[muted, -{Stealth[length=1.5mm]}] (\i,0.78) -- (\i,0.22);
+    }
+    \node[anchor=east, font=\small\sffamily, ink2] at (-0.6,1) {plain};
+    \node[anchor=east, font=\small\sffamily, ink2] at (-0.6,0) {cipher};
+  \end{tikzpicture}}
+
+\begin{frame}{Caesar cipher: rotate the clock}
+  \centering\shiftrows{3}
+  \vspace{0.8em}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \[ E_k(x) = x + k \pmod{26} \]
+    \[ \code{ATTACKATDAWN} \xrightarrow{k=3} \code{DWWDFNDWGDZQ} \]
+    \column{0.45\textwidth}
+    \begin{itemize}
+      \item Key space: $k \in \{1,\dots,25\}$ --- \alert{25 keys}.
+      \item Broken by trying every key (brute force).
+      \item Used by Julius Caesar ($k=3$).
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Affine cipher: stretch, then rotate}
+  \[ E_{a,b}(x) = a\,x + b \pmod{26}, \qquad D_{a,b}(y) = a^{-1}(y - b) \pmod{26} \]
+  \begin{itemize}
+    \item Decryption needs $a^{-1}$, which exists only if $\gcd(a,26)=1$:\\
+      $a \in \{1,3,5,7,9,11,15,17,19,21,23,25\}$ --- the 12 \emph{units} of $\Zn$.
+    \item Key space: $12 \times 26 = 312$ (we exclude $a=1$, which is Caesar: \alert{286 keys}).
+    \item Example: $(a,b)=(5,8)$:\quad \code{AFFINECIPHER} $\to$ \code{IHHWVCSWFRCP}
+  \end{itemize}
+  \begin{alertblock}{Pattern}
+    Caesar $\subset$ affine $\subset$ substitution --- nested key spaces, growing from 25 to 286 to $26!$.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Simple substitution: any shuffle of the alphabet}
+  \centering
+  {\ttfamily\small
+  \begin{tabular}{l*{13}{c}}
+    plain  & A&B&C&D&E&F&G&H&I&J&K&L&M\\
+    cipher & \color{stwo}Q&\color{stwo}W&\color{stwo}E&\color{stwo}R&\color{stwo}T&\color{stwo}Y&\color{stwo}U&\color{stwo}I&\color{stwo}O&\color{stwo}P&\color{stwo}A&\color{stwo}S&\color{stwo}D\\[2pt]
+    plain  & N&O&P&Q&R&S&T&U&V&W&X&Y&Z\\
+    cipher & \color{stwo}F&\color{stwo}G&\color{stwo}H&\color{stwo}J&\color{stwo}K&\color{stwo}L&\color{stwo}Z&\color{stwo}X&\color{stwo}C&\color{stwo}V&\color{stwo}B&\color{stwo}N&\color{stwo}M
+  \end{tabular}}
+  \vspace{0.8em}
+  \begin{itemize}
+    \item \code{ATTACKATDAWN} $\to$ \code{QZZQEAQZRQVF}
+    \item Key space: $26! \approx 4 \times 10^{26}$ --- far too many to try.
+    \item Yet it was broken in the 9th century\ldots
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Breaking it: frequency analysis (al-Kindi, c.\ 850 CE)}
+  \begin{columns}[c]
+    \column{0.62\textwidth}
+    \begin{tikzpicture}
+      \begin{axis}[ybar, bar width=4.2pt, width=\linewidth, height=5cm,
+        symbolic x coords={A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z},
+        xtick=data, xticklabel style={font=\tiny\ttfamily}, ymin=0, ymax=13.5,
+        ylabel={\% of letters}, ylabel style={font=\small, color=ink2},
+        yticklabel style={font=\tiny}, axis line style={muted}, tick style={muted},
+        ymajorgrids, grid style={muted!25}, enlarge x limits=0.03]
+        \addplot[fill=sone, draw=none] coordinates {(A,8.1)(B,1.6)(C,2.3)(D,4.6)(E,12.3)(F,2.1)(G,2.1)(H,6.4)(I,6.9)(J,0.2)(K,0.9)(L,4.1)(M,2.7)(N,7.0)(O,7.7)(P,1.6)(Q,0.1)(R,5.6)(S,6.3)(T,9.0)(U,2.9)(V,0.9)(W,2.5)(X,0.1)(Y,2.1)(Z,0.1)};
+      \end{axis}
+    \end{tikzpicture}
+    {\scriptsize\color{ink2} English letter frequencies (our Gutenberg corpus)}
+    \column{0.36\textwidth}
+    \begin{itemize}
+      \item A substitution \alert{relabels} letters but keeps their counts.
+      \item Most common ciphertext letter $\approx$ \code{E}, then \code{T}, \code{A}, \code{O}\ldots
+      \item Needs enough text for the counts to settle down.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Measuring ``English-ness'': the Index of Coincidence}
+  \[ \mathrm{IC} = \frac{\sum_{\ell} n_\ell (n_\ell - 1)}{N(N-1)} = \Pr[\text{two random letters match}] \]
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \begin{tabular}{lr}
+      \toprule
+      Text & IC \\
+      \midrule
+      English (our corpus) & 0.066 \\
+      Caesar of English & 0.066 \\
+      Columnar of English & 0.066 \\
+      Vigen\`ere, key \code{LEMON} & 0.042 \\
+      Uniform random & 0.038 \\
+      \bottomrule
+    \end{tabular}
+    \column{0.45\textwidth}
+    \begin{itemize}
+      \item Friedman (1922).
+      \item Unchanged by \emph{any} relabeling or reordering of letters.
+      \item Flattened by mixing several alphabets.
+      \item First family fingerprint: \alert{one alphabet or many?}
+    \end{itemize}
+  \end{columns}
+\end{frame}

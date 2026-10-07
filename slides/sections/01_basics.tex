@@ -1,0 +1,45 @@
+% ============================================================== BASICS
+\section{The basics}
+
+\begin{frame}{Vocabulary}
+  \begin{center}
+  \begin{tikzpicture}[node distance=1.6cm, box/.style={draw=ink2, rounded corners=3pt, minimum width=2.6cm, minimum height=1cm, font=\small}]
+    \node[box, fill=soft] (p) {plaintext \code{ATTACK}};
+    \node[box, right=2.2cm of p, fill=stwo!12] (c) {ciphertext \code{DWWDFN}};
+    \node[box, above=0.9cm of $(p)!0.5!(c)$, fill=sfour!15] (k) {key: shift 3};
+    \draw[-{Stealth[length=3mm]}, thick] (p) -- node[below, font=\small]{encrypt $E_k$} (c);
+    \draw[-{Stealth[length=3mm]}, thick, ink2] (k) -- ($(p)!0.5!(c)$);
+  \end{tikzpicture}
+  \end{center}
+  \begin{itemize}
+    \item A \textbf{cipher family} is a recipe; the \textbf{key} picks one instance of it.
+    \item \textbf{Kerckhoffs (1883):} assume the enemy knows the recipe --- security lives in the key.
+    \item Classical attack: guess the family, then search for the key.
+    \item This talk is about the \alert{first step}: guessing the family from ciphertext alone.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The alphabet is a clock: $\Zn$}
+  \begin{columns}[c]
+    \column{0.45\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1.55]
+      \draw[muted] (0,0) circle (1);
+      \foreach \i [count=\n from 0] in {A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z}{
+        \pgfmathsetmacro\ang{90-\n*360/26}
+        \node[font=\scriptsize] at (\ang:1.17) {\i};
+        \fill[ink2] (\ang:1) circle (0.6pt);
+      }
+      \draw[-{Stealth}, thick, stwo] (90:0.8) arc (90:90-3*360/26:0.8);
+      \node[font=\scriptsize, stwo] at (60:0.55) {$+3$};
+    \end{tikzpicture}
+    \column{0.52\textwidth}
+    \begin{itemize}
+      \item Number the letters: $A=0, B=1, \dots, Z=25$.
+      \item Arithmetic wraps around: $X + 3 = 23+3 = 26 \equiv 0 = A$.
+      \item This is the group $\Zn$ --- integers mod 26.
+      \item Many classical ciphers are just \alert{group operations} on this clock.
+      \item Keep this picture in mind: it comes back in the quantum part.
+    \end{itemize}
+  \end{columns}
+\end{frame}
