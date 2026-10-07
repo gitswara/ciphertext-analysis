@@ -1,0 +1,126 @@
+% ============================================================== DIGRAPHIC + TRANSPOSITION
+\section{Digraphic and transposition ciphers}
+
+\newcommand{\pfgrid}[1]{% #1 = extra tikz drawn on top
+  \begin{tikzpicture}[x=0.75cm, y=-0.75cm, cell/.style={draw=muted, minimum size=0.72cm, font=\ttfamily}]
+    \foreach \row [count=\r from 0] in {{M,O,N,A,R},{C,H,Y,B,D},{E,F,G,I,K},{L,P,Q,S,T},{U,V,W,X,Z}}{
+      \foreach \ch [count=\c from 0] in \row { \node[cell] (g\r\c) at (\c,\r) {\ch}; }
+    }
+    #1
+  \end{tikzpicture}}
+
+\begin{frame}{Playfair (1854): encrypt letters in pairs}
+  \begin{columns}[c]
+    \column{0.36\textwidth}
+    \centering\pfgrid{}
+    \\[0.3em]{\small\color{ink2} keyword \code{MONARCHY}, then the rest; I/J merged}
+    \column{0.6\textwidth}
+    \begin{enumerate}
+      \item Drop \code{J} (write it as \code{I}); split plaintext into pairs.
+      \item A doubled pair gets an \code{X} inserted: \code{BALLOON} $\to$ \code{BA LX LO ON}.
+      \item Odd length is padded with \code{X}.
+      \item Encrypt each pair with three geometric rules (next slide).
+    \end{enumerate}
+    \vspace{0.4em}
+    Key space: $25!/25 \approx 6\times 10^{23}$ grids. Used by the British in the Boer War \& WWI, and in JFK's 1943 PT-109 rescue message.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Playfair's three rules: \code{INSTRUMENTS} $\to$ \code{GATLMZCLRQXA}}
+  \begin{columns}[T]
+    \column{0.32\textwidth}\centering
+    \textbf{Rectangle}\\[2pt]
+    \pfgrid{\node[fill=sone!30, draw=sone, minimum size=0.72cm] at (g23) {\ttfamily I};
+            \node[fill=sone!30, draw=sone, minimum size=0.72cm] at (g02) {\ttfamily N};
+            \node[fill=stwo!30, draw=stwo, minimum size=0.72cm] at (g22) {\ttfamily G};
+            \node[fill=stwo!30, draw=stwo, minimum size=0.72cm] at (g03) {\ttfamily A};}
+    \\{\small \code{IN} $\to$ \code{GA}: swap columns}
+    \column{0.32\textwidth}\centering
+    \textbf{Same row}\\[2pt]
+    \pfgrid{\node[fill=sone!30, draw=sone, minimum size=0.72cm] at (g33) {\ttfamily S};
+            \node[fill=sone!30, draw=sone, minimum size=0.72cm] at (g34) {\ttfamily T};
+            \node[fill=stwo!30, draw=stwo, minimum size=0.72cm] at (g30) {\ttfamily L};}
+    \\{\small \code{ST} $\to$ \code{TL}: step right, wrap}
+    \column{0.32\textwidth}\centering
+    \textbf{Same column}\\[2pt]
+    \pfgrid{\node[fill=sone!30, draw=sone, minimum size=0.72cm] at (g00) {\ttfamily M};
+            \node[fill=sone!30, draw=sone, minimum size=0.72cm] at (g20) {\ttfamily E};
+            \node[fill=stwo!30, draw=stwo, minimum size=0.72cm] at (g10) {\ttfamily C};
+            \node[fill=stwo!30, draw=stwo, minimum size=0.72cm] at (g30) {\ttfamily L};}
+    \\{\small \code{ME} $\to$ \code{CL}: step down, wrap}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Playfair leaves fingerprints that never fail}
+  Because of how pairs are prepared, \alert{every} Playfair ciphertext satisfies:
+  \begin{enumerate}
+    \item even length;
+    \item no letter \code{J};
+    \item no pair \code{(}$c_{2i}, c_{2i+1}$\code{)} with the same letter twice.
+  \end{enumerate}
+  \vspace{0.5em}
+  \begin{exampleblock}{Why it matters}
+    \vigBreaksPlayfair{} of 24-letter Vigen\`ere ciphertexts break rule 2 or 3 (and any odd-length text breaks rule 1).\\
+    One check rules out Playfair for most non-Playfair texts --- \emph{with certainty}.
+  \end{exampleblock}
+  \small\color{ink2} My earlier version of this project used a weaker, incorrect version of rule 3; fixing it moved accuracy from 85.6\% to 94.7\%. Domain knowledge beats model tuning.
+\end{frame}
+
+\begin{frame}{Hill cipher (1929): linear algebra mod 26}
+  \[
+    \begin{pmatrix} c_1 \\ c_2 \end{pmatrix} =
+    \begin{pmatrix} 3 & 3 \\ 2 & 5 \end{pmatrix}
+    \begin{pmatrix} p_1 \\ p_2 \end{pmatrix} \pmod{26}
+    \qquad
+    \code{HELP} \to \code{HIAT}
+  \]
+  \begin{itemize}
+    \item Key must be invertible mod 26 ($\det$ coprime to 26): 157{,}248 matrices for $2\times 2$.
+    \item Mixes letters within a block --- a digraphic cipher like Playfair, but with no ``forbidden pair'' fingerprints.
+    \item Held out of training: an unseen digraphic cipher.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Columnar transposition: same letters, new order}
+  \begin{columns}[c]
+    \column{0.45\textwidth}\centering
+    \begin{tikzpicture}[x=0.6cm, y=-0.55cm, every node/.style={font=\ttfamily\small, minimum size=0.5cm}]
+      \foreach \k [count=\c from 0] in {Z,E,B,R,A,S}{ \node[font=\ttfamily\small\bfseries, sone] at (\c,-2.0) {\k}; }
+      \foreach \k [count=\c from 0] in {6,3,2,4,1,5}{ \node[font=\scriptsize, ink2] at (\c,-1.1) {\k}; }
+      \draw[muted] (-0.4,-0.6) -- (5.4,-0.6);
+      \foreach \row [count=\r from 0] in {{W,E,A,R,E,D},{I,S,C,O,V,E},{R,E,D,F,L,E},{E,A,T,O,N,C},{E,,,,,}}{
+        \foreach \ch [count=\c from 0] in \row { \node at (\c,\r) {\ch}; }
+      }
+      \draw[stwo, thick, rounded corners] (3.7,-0.25) rectangle (4.3,3.3);
+    \end{tikzpicture}
+    \column{0.52\textwidth}
+    \begin{itemize}
+      \item Write row by row under the keyword.
+      \item Read columns in alphabetical order of the key letters.
+      \item \code{WEAREDISCOVEREDFLEEATONCE} $\to$\\ \code{EVLNACDTESEAROFODEECWIREE}
+      \item Letter counts are \alert{exactly English} --- but the order is scrambled.
+      \item Key space (widths 3--8): 46{,}200.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Each family leaves a different fingerprint}
+  \centering\footnotesize
+  \begin{tabular}{lllll}
+    \toprule
+    Family & Letter counts & IC & Period & Certain checks \\
+    \midrule
+    Caesar / affine & relabeled & English & --- & brute-force decode \\
+    Substitution & relabeled & English & --- & --- \\
+    Vigen\`ere / Beaufort & flattened & low & $d$ & --- \\
+    Autokey & flattened & low & none & --- \\
+    Playfair & distorted & mid & pairs & even, no \code{J}, no doubled pair \\
+    Hill $2\times2$ & distorted & low & pairs & even length \\
+    Columnar & \alert{exactly English} & English & --- & --- \\
+    \bottomrule
+  \end{tabular}
+  \vspace{1em}
+
+  With 500 letters these fingerprints are obvious. With 20 letters they are \alert{noise}.\\
+  \textbf{How much text do they need?}
+\end{frame}

@@ -1,0 +1,117 @@
+% ============================================================== QUANTUM
+\section{A Z$_{26}$ quantum kernel}
+
+\begin{frame}{Why try a quantum model at all?}
+  \begin{itemize}
+    \item A \textbf{kernel} measures similarity between two inputs; a support vector machine classifies with it.
+    \item A \textbf{quantum kernel}: encode each input as a quantum state $|\psi(x)\rangle$, and use
+      \[ K(x, x') = |\langle \psi(x) | \psi(x') \rangle|^2 \]
+    \item Ciphers are group operations on $\Zn$; phases $e^{2\pi i k/26}$ live naturally on the same clock.
+    \item Hope: a circuit that ``speaks $\Zn$'' captures cipher structure.
+  \end{itemize}
+  \begin{alertblock}{Reality check from the literature}
+    Quantum kernels rarely beat well-tuned classical ones (Bowles, Ahmed \& Schuld 2024); they can concentrate (Thanasilp et al.\ 2024). So we test honestly.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{A lesson from my first attempt}
+  \textbf{Old circuit:} $H$ on every qubit, then only $R_Z$ and $CZ$ gates.
+  \begin{itemize}
+    \item $R_Z$ and $CZ$ are \emph{diagonal} $\Rightarrow$ they commute; the input-independent $CZ$s cancel:
+      \[ \langle\psi(x)|\psi(y)\rangle = \langle +|\, R(x)^\dagger\, C^\dagger C\, R(y) \,|+\rangle = \langle + |\, R(y - x) \,| + \rangle \]
+    \item Kernel $= \prod_i \cos^2\!\big(2\pi (x_i - y_i)\big)$ --- verified numerically to $10^{-16}$.
+    \item The ``entanglement'' did nothing; the kernel was \alert{classical and trivial}.
+  \end{itemize}
+  \vspace{0.3em}
+  \begin{exampleblock}{Takeaway}
+    Before claiming a quantum effect, check whether the circuit simplifies classically. We now have an automated test for exactly this.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{The new design}
+  \begin{columns}[c]
+    \column{0.5\textwidth}
+    \small
+    \textbf{Input:} $\Delta_i = c_{i+1} - c_i \pmod{26}$ --- unchanged by \emph{any} Caesar shift.
+    Windows of 8 $\Delta$'s $\to$ 8 qubits; phases $\varphi_i = 2\pi\Delta_i/26$.
+    \vspace{0.4em}
+
+    \textbf{Circuit} (repeated twice):
+    \begin{center}
+    \begin{tikzpicture}[x=1.15cm, y=0.55cm, g/.style={draw=ink2, fill=soft, minimum width=0.85cm, minimum height=0.45cm, font=\scriptsize}]
+      \foreach \q in {0,1,2,3}{ \draw[muted] (-0.4,-\q) -- (4.4,-\q); }
+      \foreach \q in {0,1,2,3}{ \node[g] at (0,-\q) {$H$}; \node[g] at (1,-\q) {$R_Z(\varphi)$}; }
+      \foreach \q in {0,1,2}{ \node[g, fill=stwo!15, minimum height=0.95cm] at (2,-\q-0.5) {}; }
+      \node[font=\scriptsize] at (2,-1.5) {$ZZ$};
+      \foreach \q in {0,1}{ \node[g, fill=sthree!15, minimum height=1.5cm] at (3.2,-\q-1) {}; }
+      \node[font=\scriptsize] at (3.2,-1.5) {$ZZ$};
+      \node[font=\scriptsize, ink2] at (2,0.8) {neighbours};
+      \node[font=\scriptsize, ink2] at (3.2,0.8) {skip-2};
+    \end{tikzpicture}
+    \end{center}
+    \column{0.47\textwidth}
+    \begin{itemize}\footnotesize
+      \item Every angle is a whole-number combination of $\Zn$ phases $\Rightarrow$ a true function on $\Zn^n$.
+      \item $H$ between repetitions $\Rightarrow$ gates don't commute; entanglement can't cancel.
+      \item Whole-text kernel: mean over window pairs $= \mathrm{Tr}(\rho_a \rho_b)$ --- each ciphertext becomes a \emph{mixed quantum state}.
+      \item Simulated exactly; matches Qiskit.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Fair controls: what is the quantum part adding?}
+  Every model gets the \alert{same input} and the \alert{same tuning budget}:
+  \begin{enumerate}
+    \item Z$_{26}$ quantum kernel (entangled)
+    \item Same circuit, \textbf{no entanglement} --- isolates the two-qubit gates
+    \item \textbf{Classical cyclic RBF} kernel on the same windows --- the same symmetry, no quantum
+    \item Statistical features + gradient boosting / SVM --- the realistic baseline
+  \end{enumerate}
+  \vspace{0.4em}
+  Plus diagnostics from the QML literature:
+  \begin{itemize}
+    \item \textbf{Geometric difference} $g(K^C \| K^Q)$ (Huang et al.\ 2021): can a classical kernel reproduce the quantum one on \emph{any} labels?
+    \item \textbf{Kernel concentration}: do kernel values collapse as qubits grow?
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Quantum results: low-data regime}
+  \centering\figorbox{quantum_lowdata}{0.92\textwidth}
+  \\{\small \resQuantumSummary}
+\end{frame}
+
+\begin{frame}{Is it the quantum part, or the input?}
+  \small
+  The classical cyclic RBF on the \emph{same} Z$_{26}$ windows is also at chance $\Rightarrow$ the \alert{representation} is the bottleneck.
+  Second test --- same circuit, \textbf{good inputs} (8 principal components of the statistical features, bandwidth tuned):
+  \begin{center}\figorbox{quantum_features}{0.86\textwidth}\end{center}
+  \vspace{-0.6em}{\footnotesize \resQuantumFeatSummary}
+\end{frame}
+
+\begin{frame}{Quantum diagnostics}
+  \begin{columns}[c]
+    \column{0.55\textwidth}
+    \figorbox{kernel_concentration}{\linewidth}
+    \column{0.42\textwidth}
+    \begin{itemize}
+      \item \resConcSummary
+      \item \resGeoSummary
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Quantum verdict}
+  \begin{itemize}
+    \item The Z$_{26}$ circuit is a genuine, non-trivial quantum kernel (tested: no classical factorisation).
+    \item It brings \alert{no advantage} on this task, and the reasons are diagnosable:
+      \begin{enumerate}
+        \item the symmetry it encodes is already available classically (same-input RBF ties it);
+        \item entanglement makes the kernel concentrate exponentially fast;
+        \item the geometric-difference test says a classical kernel can always match it.
+      \end{enumerate}
+    \item This matches the broader QML literature (Bowles, Ahmed \& Schuld 2024; Thanasilp et al.\ 2024).
+  \end{itemize}
+  \begin{exampleblock}{Why report it}
+    A careful negative result with matched controls is more useful than an unexplained 45\%.
+  \end{exampleblock}
+\end{frame}

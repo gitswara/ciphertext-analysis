@@ -1,0 +1,38 @@
+% ============================================================== PROBLEM + PRIOR WORK
+\section{The identification problem}
+
+\begin{frame}{Cipher-type identification: what exists}
+  \centering\footnotesize
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Work & Families & Length & Reports \\
+    \midrule
+    Turing (WWII); Leahy, NSA (1964) & specific systems & --- & Bayes factors (``weight of evidence'') \\
+    Nuhn \& Knight, EMNLP 2014 & 50 ACA types & mixed & 58.5\% (SVM on best-key scores) \\
+    Leierzopf et al.\ (NCID), 2021 & 55 ACA types & fixed 100 & 82.8\% (ensemble) \\
+    Dalton \& Stamp, 2023 & 5 WWII machines & varied & $>$97\% at 1000 letters \\
+    Bastian et al., HistoCrypt 2025 & ACA types & --- & LLMs lose to NCID \\
+    \bottomrule
+  \end{tabular}
+  \raggedright
+  \vspace{0.6em}
+  \begin{itemize}
+    \item Results are single accuracy numbers at a fixed or mixed length.
+    \item Closed-set: every input is forced into a known type.
+    \item No calibration; no ``I can't tell''; no measured \alert{ceiling}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The gap}
+  \begin{block}{When someone reports ``82\% accurate'', is that good?}
+    Nobody knows --- because nobody knows what is \emph{possible} at that length.
+  \end{block}
+  \vspace{0.6em}
+  \textbf{Our contributions}
+  \begin{enumerate}
+    \item \textbf{The exact limit.} For small-key families and a known plaintext model, the Bayes-optimal identifier --- and its error vs.\ length.
+    \item \textbf{Identification distance.} The length at which the family becomes determined: a family-level analogue of Shannon's unicity distance.
+    \item \textbf{A fair scorecard.} ML, cryptanalytic attacks and a Z$_{26}$ quantum kernel, measured against the limit.
+    \item \textbf{A tool that knows its limits.} Calibrated, can say ``too short to tell'', flags unknown ciphers.
+  \end{enumerate}
+\end{frame}

@@ -31,3 +31,18 @@ env/
 # Temporary files
 *.tmp
 *.swp
+
+# Regenerable data and large outputs (see README.md); models/tool.joblib stays tracked
+/data/
+/results/*.csv.gz
+/results/*_log.txt
+
+# LaTeX build artefacts
+slides/*.aux
+slides/*.nav
+slides/*.out
+slides/*.snm
+slides/*.toc
+slides/*.vrb
+slides/*.log
+slides/*.xdv

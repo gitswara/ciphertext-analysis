@@ -1,0 +1,67 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usetheme[progressbar=frametitle,numbering=fraction,block=fill]{metropolis}
+\usepackage[sfdefault]{FiraSans}
+\usepackage{FiraMono}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\graphicspath{{../results/figures/}}
+
+% ---------------------------------------------------------------- colours
+\definecolor{ink}{HTML}{0B0B0B}
+\definecolor{ink2}{HTML}{52514E}
+\definecolor{muted}{HTML}{8A8984}
+\definecolor{surface}{HTML}{FCFCFB}
+\definecolor{sone}{HTML}{2A78D6}    % blue
+\definecolor{stwo}{HTML}{EB6834}    % orange
+\definecolor{sthree}{HTML}{1BAF7A}  % aqua
+\definecolor{sfour}{HTML}{EDA100}   % yellow
+\definecolor{soft}{HTML}{EEF4FC}
+
+\setbeamercolor{background canvas}{bg=surface}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{alerted text}{fg=stwo}
+\setbeamercolor{example text}{fg=sone}
+\setbeamercolor{frametitle}{bg=ink,fg=surface}
+\setbeamercolor{progress bar}{fg=sone,bg=muted!30}
+
+% ---------------------------------------------------------------- helpers
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\Zn}{\mathbb{Z}_{26}}
+\newcommand{\figorbox}[2]{% #1 file, #2 width
+  \IfFileExists{../results/figures/#1.png}%
+    {\includegraphics[width=#2]{#1}}%
+    {\fbox{\parbox[c][0.45\textheight][c]{#2}{\centering\color{muted}figure \code{\detokenize{#1}} pending}}}}
+
+\input{results.tex}
+
+\title{How Short Is Too Short?}
+\subtitle{Identifying classical ciphers near the information limit\\with statistics, machine learning and a quantum kernel}
+\author{Swara Kadam}
+\institute{Khoury College of Computer Sciences, Northeastern University\\Boston Undergraduate Colloquium}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\input{sections/00_hook}
+\input{sections/01_basics}
+\input{sections/02_mono}
+\input{sections/03_poly}
+\input{sections/04_digraph_transposition}
+\input{sections/05_information}
+\input{sections/06_problem}
+\input{sections/07_methods}
+\input{sections/08_results}
+\input{sections/09_quantum}
+\input{sections/10_tool}
+\input{sections/11_close}
+
+\end{document}

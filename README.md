@@ -1,231 +1,98 @@
-# Short Ciphertext Analysis using Classical and Quantum Machine Learning
+# How short is too short? Identifying classical ciphers near the information limit
 
-A modular machine learning framework for identifying the encryption family of **extremely short (20–30 character) ciphertexts**, where conventional statistical cryptanalysis becomes unreliable.
+Cipher-family identification from short ciphertexts, measured against the
+**exact Bayes-optimal limit**, with statistical ML, cryptanalytic attacks, a
+Z26-structured quantum kernel, and a tool that abstains and flags unknown ciphers.
 
-This project investigates whether machine learning can identify the underlying classical cipher from very limited ciphertext by learning statistical signatures rather than performing direct decryption. The framework benchmarks both **classical** and **quantum** machine learning approaches under identical experimental conditions.
+The code lives in `cipherid/`. The original RISE version (v1) is preserved in `archive/v1/`.
 
----
+## Main findings
 
-## Motivation
+| | |
+|---|---|
+| Exact limit (exact world) | Bayes error 60% at 4 letters → 7.6% at 12 → 0.3% at 20. Family determined to 5% / 1% error by **13 / 17 letters**. |
+| Statistical ML vs the limit | Gradient boosting on 36 statistical features recovers only **~70%** of the achievable accuracy at 20 letters: it cannot tell Vigenère, Beaufort and noise apart. |
+| Best key vs all keys | Best-key scoring is within 0.5 points of optimal from 10 letters on: the gap is from *not decrypting*, not from approximating the sum. |
+| Real English (Gutenberg) | Features + attack scores: 66% at 10 letters, 96% at 30, 99.8% at 100 (6 families, chance 17%). |
+| Reliability | Calibration error ≤ 0.04 at every length; open-set AUROC 0.80 at 24 letters → 1.00 at 100. |
+| Quantum | The Z26 kernel is genuinely non-classical (tested), but ties a same-input classical kernel, concentrates exponentially, and has geometric difference ≈ 1.8 ≪ √N. No advantage. |
 
-Classical cryptanalysis algorithms such as:
-
-- Friedman Index of Coincidence
-- Kasiski Examination
-- Chi-Square Analysis
-- Playfair Hill Climbing
-
-typically require significantly longer ciphertexts and often assume the cipher family is already known.
-
-This work addresses a more challenging problem:
-
-> **Given only 20–30 encrypted characters, determine whether the ciphertext was generated using a monoalphabetic, polyalphabetic, or digraphic cipher.**
-
----
-
-## Supported Cipher Families
-
-| Family | Cipher |
-|---------|--------|
-| Monoalphabetic | Caesar |
-| Polyalphabetic | Vigenère |
-| Digraphic | Playfair |
-
-Random encryption keys are generated for every sample during dataset creation.
-
----
-
-## Project Structure
-
-```text
-ciphertext_analysis/
-│
-├── core/
-│   ├── features/          # Statistical feature extraction
-│   ├── decryptors/        # Cipher-specific decryptors
-│   ├── validators/        # Language validation
-│   ├── pipeline.py
-│   └── registry.py
-│
-├── experiments/
-│   ├── classical/
-│   ├── quantum/
-│   ├── analysis/
-│   └── data/
-│
-├── data/                  # Generated datasets
-├── models/                # Trained models
-├── results/               # Evaluation results and figures
-├── scripts/
-│
-├── demo_pipeline.py
-├── config.yaml
-└── requirements.txt
-```
-
----
-
-## Dataset
-
-The dataset consists of:
-
-- **60,000 ciphertexts**
-- **20,000 samples per cipher family**
-- **20–30 characters per sample**
-- Random encryption keys
-- 70/10/20 train-validation-test split
-- 5-fold stratified cross-validation
-
-Unlike much of the existing literature, the dataset does **not** rely on fixed encryption keys, reducing the possibility of learning key-specific transformations instead of cipher-family characteristics.
-
----
-
-## Feature Engineering
-
-The framework extracts domain-specific statistical features including:
-
-- Index of Coincidence
-- Shannon Entropy
-- Chi-Square Statistics
-- Letter Frequency Profiles
-- Bigram Statistics
-- Autocorrelation
-- Periodicity Features
-- Caesar Decode Statistics
-- Trigram Log-Likelihood
-- Quadgram Log-Likelihood
-- Playfair Structural Invariants
-- Multi-period IC Profiles
-
-These engineered features provide discriminative signatures even when ciphertext length is substantially below the operating range of conventional cryptanalysis.
-
----
-
-## Classical Models
-
-Implemented classical classifiers include:
-
-- Logistic Regression
-- Random Forest
-- Histogram Gradient Boosting
-- Multi-Layer Perceptron
-- Stacking Ensemble
-
----
-
-## Quantum Models
-
-The repository includes multiple quantum learning experiments exploring:
-
-- Quantum Kernels
-- Data Reuploading
-- Parameterized Quantum Circuits
-- EfficientSU2
-- Domain-Specific Cipher Feature Maps
-
-These experiments investigate whether problem-specific quantum encodings improve classification performance under low-data conditions.
-
----
-
-## Repository Layout
-
-### Feature Extraction
-
-```
-core/features/
-```
-
-Extracts statistical signatures from ciphertext.
-
-### Decryptors
-
-```
-core/decryptors/
-```
-
-Implements cipher-specific decryption methods.
-
-### Experiments
-
-```
-experiments/
-```
-
-Contains training, evaluation, benchmarking, ablation studies, and analysis.
-
-### Results
-
-```
-results/
-```
-
-Stores trained evaluation metrics, plots, confusion matrices, and feature importance analyses.
-
----
-
-## Running the Project
-
-Install dependencies
+## Quick start
 
 ```bash
-pip install -r requirements.txt
+python3.11 -m venv .venv && .venv/bin/pip install -r requirements.txt
+bin/cipherid                       # interactive shell (the trained model ships in models/tool.joblib)
 ```
 
-Run the demonstration pipeline
+```
+cipherid> QNXEPKTMDCGN
+  length 12   verdict: TOO SHORT TO TELL
+  classifier: affine 0.56  playfair 0.18  vigenere 0.16
+  affine texts are usually identified reliably from ~16 letters
+cipherid> encrypt caesar meet me by the old clock tower at nine tonight
+  XPPEXPMJESPZWONWZNVEZHPCLEYTYPEZYTRSE
+cipherid> id
+  length 37   verdict: caesar
+  classifier: caesar 1.00  vigenere 0.00  substitution 0.00
+  shift 11
+  plaintext: MEETMEBYTHEOLDCLOCKTOWERATNINETONIGHT
+```
+
+Shell commands: paste a ciphertext · `encrypt <family> <message>` · `id` · `fast` (skip the
+unknown-cipher check) · `grow` · `families` · `help` · `quit`.
+One-shot equivalents: `bin/cipherid identify "<text>"`, `bin/cipherid grow "<text>"`,
+`bin/cipherid encrypt <family> "<message>"`.
+
+## Layout
+
+```
+cipherid/        the code (pipeline modules + tool + shell); cipherid/data/ holds the quadgram table
+tests/           22 tests: cipher correctness, Playfair invariants, LM/Bayes normalisation, quantum checks
+bin/cipherid     CLI wrapper
+demo/            demo-video script, plan, ciphertexts and visuals
+slides/          colloquium deck (Beamer); slides/results.tex is generated
+results/         summary tables and figures (large raw outputs are git-ignored)
+models/          tool.joblib -- the trained, calibrated tool bundle
+data/            generated benchmark + Gutenberg corpus (git-ignored; regenerate below)
+archive/v1/      the original RISE version, kept for the record (see archive/README.md)
+```
+
+## Reproduce everything
 
 ```bash
-python demo_pipeline.py
+# 1. plaintext corpus: 11 public-domain Project Gutenberg novels
+mkdir -p data/corpus && for id in 1342 84 11 1661 2701 98 74 345 1260 76 1400; do
+  curl -sfL -o data/corpus/pg$id.txt "https://www.gutenberg.org/cache/epub/$id/pg$id.txt"; done
+
+# 2. pipeline
+PYTHONPATH=. .venv/bin/python -m pytest tests/                    # cipher, LM, Bayes and quantum tests
+PYTHONPATH=. .venv/bin/python -m cipherid.generate                # real-English benchmark  -> data/
+PYTHONPATH=. .venv/bin/python -m cipherid.train_ml                # features + ML           -> results/
+PYTHONPATH=. .venv/bin/python -m cipherid.reference --split val --per 100
+PYTHONPATH=. .venv/bin/python -m cipherid.reference --split test --per 200
+PYTHONPATH=. .venv/bin/python -m cipherid.reference --split test_open --per 100
+PYTHONPATH=. .venv/bin/python -m cipherid.analysis                # accuracy, calibration, open-set
+PYTHONPATH=. .venv/bin/python -m cipherid.bayes                   # exact world + exact posteriors
+PYTHONPATH=. .venv/bin/python -m cipherid.bayes_analysis          # ML/quantum vs limit, id distance
+PYTHONPATH=. .venv/bin/python -m cipherid.bayes_bestkey           # best key vs sum over keys
+PYTHONPATH=. .venv/bin/python -m cipherid.quantum_exp             # Z26 kernel vs controls + diagnostics
+PYTHONPATH=. .venv/bin/python -m cipherid.quantum_features_exp    # same circuit on feature inputs
+bin/cipherid build                                                # retrain + calibrate the tool
+PYTHONPATH=. .venv/bin/python -m cipherid.tool_eval               # tool verdicts on held-out texts
+PYTHONPATH=. .venv/bin/python -m cipherid.figures                 # -> results/figures/
+PYTHONPATH=. .venv/bin/python -m cipherid.slide_numbers           # -> slides/results.tex
+cd slides && tectonic -X compile main.tex                         # -> slides/main.pdf
 ```
 
-Train classical models
+## Modules
 
-```bash
-python -m experiments.classical.train_classical
-```
-
-Train quantum models
-
-```bash
-python -m experiments.quantum.train_q5_cipher_map
-```
-
-Generate datasets
-
-```bash
-python -m experiments.data.generate_dataset
-```
-
----
-
-## Current Results
-
-- 85.6% classification accuracy on 20–30 character ciphertexts
-- Near-perfect monoalphabetic classification
-- Random-key evaluation
-- Comparative study of classical and quantum machine learning models
-- Analysis of low-data learning behavior
-
----
-
-## Research Status
-
-This repository accompanies an ongoing research project investigating machine learning methods for short ciphertext identification. The work has been presented at Northeastern University's **Research, Innovation and Scholarship Expo (RISE)** and is currently being prepared for conference submission.
-
----
-
-## Citation
-
-If you use this repository or build upon this work, please cite the accompanying paper (coming soon).
-
----
-
-## Author
-
-**Swara Kadam**
-
-B.S. Computer Science and Mathematics  
-Northeastern University
-
-Email: swara.awsm@gmail.com
-
-LinkedIn: https://www.linkedin.com/in/swara-kadam-0754042b2/
+| Module | Purpose |
+|---|---|
+| `ciphers.py` | 10 cipher families over integer-coded text |
+| `corpus.py`, `generate.py` | Gutenberg plaintexts (book-level split); exact-length benchmark |
+| `lm.py`, `features.py` | quadgram model; 36 statistical features |
+| `reference.py` | attack every family hypothesis (exhaustive search / simulated annealing) |
+| `bayes.py`, `bayes_analysis.py`, `bayes_bestkey.py` | exact world, exact posteriors, identification distance |
+| `quantum.py`, `quantum_exp.py`, `quantum_features_exp.py` | Z26 kernel, controls, concentration, geometric difference |
+| `analysis.py`, `figures.py`, `slide_numbers.py` | results tables, figures, slide macros |
+| `tool.py`, `shell.py`, `tool_eval.py` | the `cipherid` tool, interactive shell, and evaluation |

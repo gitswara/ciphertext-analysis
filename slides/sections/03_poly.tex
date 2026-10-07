@@ -1,0 +1,63 @@
+% ============================================================== POLYALPHABETIC
+\section{Polyalphabetic ciphers}
+
+\begin{frame}{Vigen\`ere: a different Caesar shift for each position}
+  \centering
+  {\ttfamily
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{r*{12}{c}}
+    \sffamily\color{ink2} plaintext & A&T&T&A&C&K&A&T&D&A&W&N\\
+    \sffamily\color{ink2} key       & \color{sone}L&\color{sone}E&\color{sone}M&\color{sone}O&\color{sone}N&\color{sone}L&\color{sone}E&\color{sone}M&\color{sone}O&\color{sone}N&\color{sone}L&\color{sone}E\\
+    \sffamily\color{ink2} ciphertext& \color{stwo}L&\color{stwo}X&\color{stwo}F&\color{stwo}O&\color{stwo}P&\color{stwo}V&\color{stwo}E&\color{stwo}F&\color{stwo}R&\color{stwo}N&\color{stwo}H&\color{stwo}R
+  \end{tabular}}
+  \[ c_i = p_i + k_{\,i \bmod d} \pmod{26} \qquad\text{(key of period } d\text{)} \]
+  \begin{itemize}
+    \item The same plaintext letter \code{A} becomes \code{L}, \code{O}, \code{E}, \code{N} --- frequencies are smeared.
+    \item ``Le chiffre ind\'echiffrable'' --- unbroken for about 300 years.
+    \item Key space for period $d$: $26^d$ (period 5: $\approx 1.2\times 10^7$).
+    \item Algebraically: the group $\Zn^{\,d}$ acting position by position.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Breaking Vigen\`ere: find the period, then solve $d$ Caesars}
+  \centering
+  \begin{tikzpicture}[x=0.62cm, every node/.style={font=\ttfamily\small, minimum width=0.55cm, minimum height=0.55cm}]
+    \foreach \ch [count=\i from 0] in {L,X,F,O,P,V,E,F,R,N,H,R,Z,G,F,S,P,K}{
+      \pgfmathtruncatemacro\col{mod(\i,5)}
+      \ifcase\col \def\cc{sone}\or \def\cc{stwo}\or \def\cc{sthree}\or \def\cc{sfour}\or \def\cc{ink2}\fi
+      \node[fill=\cc!22, draw=\cc!70] at (\i,0) {\ch};
+    }
+  \end{tikzpicture}
+  \vspace{0.6em}
+  \begin{itemize}
+    \item \textbf{Kasiski (1863):} repeated fragments sit at distances that are multiples of $d$.
+    \item \textbf{Friedman IC:} split into $d$ columns; the right $d$ gives English-like IC in each.
+    \item Each column is a plain Caesar cipher $\Rightarrow$ frequency analysis per column.
+  \end{itemize}
+  \begin{alertblock}{The catch}
+    With 25 letters and $d=5$, each column has \alert{5 letters}. Statistics collapse.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Two cousins of Vigen\`ere}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \textbf{Beaufort} \hfill {\small\color{ink2}(used in rotor-era hand systems)}
+    \[ c_i = k_{\,i \bmod d} - p_i \pmod{26} \]
+    \begin{itemize}
+      \item Encryption = decryption (an \emph{involution}).
+      \item \code{ATTACKATDAWN}, key \code{LEMON} $\to$\\ \code{LLTOLBETLNPR}
+      \item Statistically almost a twin of Vigen\`ere.
+    \end{itemize}
+    \column{0.48\textwidth}
+    \textbf{Autokey} \hfill {\small\color{ink2}(Vigen\`ere's own idea)}
+    \[ k = \text{primer} \,\|\, \text{plaintext} \]
+    \begin{itemize}
+      \item Keystream \code{QUEEN}\,\code{ATTACKA}\ldots never repeats.
+      \item \code{ATTACKATDAWN} $\to$ \code{QNXEPKTMDCGN}\\ {\small\color{ink2}(our opening slide!)}
+      \item No period $\Rightarrow$ Kasiski and IC tricks fail.
+    \end{itemize}
+  \end{columns}
+  \vspace{0.6em}
+  \centering\small\color{ink2} We hold these out of training to test detection of \emph{unknown} cipher types.
+\end{frame}

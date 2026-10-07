@@ -1,0 +1,4 @@
+#!/bin/sh
+# Wrapper so the demo can run `bin/cipherid identify "..."` from the repo root.
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+PYTHONPATH="$ROOT" exec "$ROOT/.venv/bin/python" -m cipherid.tool "$@"

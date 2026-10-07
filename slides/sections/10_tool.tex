@@ -1,0 +1,27 @@
+% ============================================================== TOOL
+\section{Live demo}
+
+\begin{frame}[fragile]{A cipher identifier that knows its limits}
+\begin{semiverbatim}\scriptsize
+$ cipherid identify "QNXEPKTMDCGN"        # our opening slide (autokey)
+  verdict: TOO SHORT TO TELL   (affine 0.56  playfair 0.18 ...)
+  affine texts are usually identified reliably from ~16 letters
+
+$ cipherid identify "<76-letter Vigenère text>"
+  verdict: vigenere   (vigenere 1.00)
+  best decryption: THEENEMYWILLATTACKTHENORTHERNBRIDGE...  (key DU)
+
+$ cipherid identify "<76-letter autokey text>"
+  verdict: NO KNOWN FAMILY FITS   (raw classifier said: vigenere 1.00!)
+\end{semiverbatim}
+  \begin{itemize}\footnotesize
+    \item Calibrated probabilities; abstains when unsure and says how many letters it needs.
+    \item Flags unseen ciphers by \emph{trying to decrypt}: the raw classifier was 100\% sure of the wrong answer.
+    \item \resToolSummary
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[standout]
+  Live demo\\[0.6em]
+  \normalsize give me a message --- we'll encrypt it\\and watch the confidence grow letter by letter
+\end{frame}

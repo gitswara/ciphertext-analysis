@@ -1,0 +1,106 @@
+% ============================================================== RESULTS
+\section{Results}
+
+\begin{frame}{Identification accuracy vs.\ length (real English)}
+  \centering\figorbox{accuracy_vs_length}{0.82\textwidth}
+  \\{\small \resAccSummary}
+\end{frame}
+
+\begin{frame}{The exact limit (exact world)}
+  \centering\figorbox{bayes_limit}{0.82\textwidth}
+  \\{\small \resBayesSummary}
+\end{frame}
+
+\begin{frame}{Why statistics fall short: three families look identical}
+  \begin{columns}[c]
+    \column{0.5\textwidth}
+    \centering\footnotesize
+    \begin{tabular}{lccc}
+      \toprule
+      & \multicolumn{3}{c}{predicted by statistical ML (30 letters)} \\
+      true & Vigen\`ere & Beaufort & random \\
+      \midrule
+      Vigen\`ere & 33\% & \alert{41\%} & 23\% \\
+      Beaufort & 28\% & 47\% & 24\% \\
+      random & 13\% & 18\% & 69\% \\
+      \bottomrule
+    \end{tabular}
+    \\[0.4em]{\scriptsize\color{ink2} Caesar, affine, columnar: 98--99\% correct.}
+    \column{0.47\textwidth}
+    \begin{itemize}
+      \item Vigen\`ere ($p+k$), Beaufort ($k-p$) and noise all have flat letter counts and low IC.
+      \item The Bayes classifier separates them \emph{perfectly} by 20 letters --- by trying every key.
+      \item[] \begin{alertblock}{Lesson}
+        To identify a cipher at short length you must \alert{try to decrypt it}. Summary statistics throw that evidence away.
+      \end{alertblock}
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Best key or all keys?}
+  \begin{columns}[c]
+    \column{0.45\textwidth}
+    \centering\small
+    \begin{tabular}{rrr}
+      \toprule
+      Length & sum over all keys & best key only \\
+      \midrule
+      \bestKeyRows \\
+      \bottomrule
+    \end{tabular}
+    \column{0.52\textwidth}
+    \begin{itemize}
+      \item Practical tools (and Nuhn \& Knight 2014) score each family by its \emph{single best key}.
+      \item The optimum sums the evidence over \emph{every} key.
+      \item \resBestKeySummary
+      \item From 10 letters on, best-key is within half a point of optimal.
+      \item[] \begin{alertblock}{So}
+        The $\sim$30-point gap of statistical ML is not about approximating the sum --- it is about \alert{not decrypting at all}.
+      \end{alertblock}
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Identification distance}
+  \begin{columns}[c]
+    \column{0.55\textwidth}
+    \centering\figorbox{identification_distance}{\linewidth}
+    \column{0.42\textwidth}
+    \begin{itemize}
+      \item Length at which the Bayes error falls below 5\% / 1\%.
+      \item Error decays roughly exponentially in $L$ --- the rate measures how different two families' ciphertexts are.
+      \item \resIdDistSummary
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{How close do methods get to the limit?}
+  \centering\figorbox{pct_of_optimal}{0.8\textwidth}
+  \\{\small \resPctOptimalSummary}
+\end{frame}
+
+\begin{frame}{Knowing when to say ``too short to tell''}
+  \begin{columns}[c]
+    \column{0.6\textwidth}
+    \figorbox{risk_coverage}{\linewidth}
+    \column{0.38\textwidth}
+    \begin{itemize}
+      \item Calibrated confidence (temperature scaling).
+      \item If the model may abstain on its least confident cases, accuracy on the rest rises sharply.
+      \item \resCalSummary
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Detecting ciphers it has never seen}
+  \begin{columns}[c]
+    \column{0.6\textwidth}
+    \figorbox{openset_auroc}{\linewidth}
+    \column{0.38\textwidth}
+    \begin{itemize}
+      \item Held-out families: Beaufort, autokey, Hill, random.
+      \item AUROC: can a score separate known from unknown? (0.5 = coin flip)
+      \item \resOpenSummary
+    \end{itemize}
+  \end{columns}
+\end{frame}
